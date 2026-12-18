@@ -1,0 +1,34 @@
+{
+  "name": "sandbox",
+  "version": "1.0.0",
+  "description": "산업융합 규제샌드박스 수소 규제특례 실시간 수집 엔진 및 일일 모니터링 봇",
+  "main": "monitor_bot.js",
+  "scripts": {
+    "update": "node sandbox_collector.js",
+    "update:fast": "node sandbox_collector.js --fast",
+    "sync:weekly": "node weekly_sync.js",
+    "sync:weekly:fast": "node weekly_sync.js --fast",
+    "collect": "node sandbox_collector.js",
+    "monitor": "node monitor_bot.js",
+    "schedule": "node scheduler.js",
+    "schedule:now": "node scheduler.js --run-now",
+    "serve": "node server.js",
+    "share": "node server.js",
+    "build:standalone": "node export_standalone.js",
+    "test": "node test_suite_runner.js"
+  },
+  "keywords": [
+    "regulatory-sandbox",
+    "hydrogen",
+    "monitoring-bot",
+    "kiat"
+  ],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "cheerio": "^1.2.0",
+    "node-cron": "^4.6.0",
+    "xlsx": "^0.18.5"
+  }
+}

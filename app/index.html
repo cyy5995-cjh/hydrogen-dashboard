@@ -1,0 +1,3621 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="수소 규제특례">
+  <meta name="application-name" content="수소 규제특례 검색 포털">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="format-detection" content="telephone=no">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect width='128' height='128' rx='24' fill='%23003876'/%3E%3Crect x='8' y='8' width='112' height='112' rx='18' fill='none' stroke='%230085ca' stroke-width='3'/%3E%3Ctext x='64' y='54' font-family='sans-serif' font-size='22' font-weight='700' fill='%237dd3fc' text-anchor='middle'%3EKGS%3C/text%3E%3Ctext x='64' y='96' font-family='sans-serif' font-size='42' font-weight='800' fill='%23ffffff' text-anchor='middle'%3EH%E2%82%82%3C/text%3E%3C/svg%3E">
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect width='128' height='128' rx='24' fill='%23003876'/%3E%3Crect x='8' y='8' width='112' height='112' rx='18' fill='none' stroke='%230085ca' stroke-width='3'/%3E%3Ctext x='64' y='54' font-family='sans-serif' font-size='22' font-weight='700' fill='%237dd3fc' text-anchor='middle'%3EKGS%3C/text%3E%3Ctext x='64' y='96' font-family='sans-serif' font-size='42' font-weight='800' fill='%23ffffff' text-anchor='middle'%3EH%E2%82%82%3C/text%3E%3C/svg%3E">
+  <title>수소(H₂) 규제특례 검색 포털 | 한국가스안전공사</title>
+  <style>
+    :root {
+      --kgs-navy: #003876;
+      --kgs-navy-dark: #002654;
+      --kgs-blue: #1a73e8;
+      --kgs-blue-dark: #004ea2;
+      --kgs-blue-hover: #1557b0;
+      --kgs-sky: #0284c7;
+      --kgs-light-bg: #eef4ff;
+      --surface: #ffffff;
+      --surface-subtle: #f8f9fa;
+      --surface-hover: #f1f3f4;
+      --border: #dfe1e5;
+      --border-light: #e8eaed;
+      --border-strong: #dadce0;
+      --text: #202124;
+      --text-secondary: #4d5156;
+      --text-muted: #70757a;
+      --success: #0d7a5f;
+      --success-bg: #ecfdf5;
+      --success-border: #a7f3d0;
+      --warning: #b45309;
+      --warning-bg: #fffbeb;
+      --warning-border: #fde68a;
+      --danger: #c5221f;
+      --danger-bg: #fce8e6;
+      --danger-border: #f6aea9;
+      --shadow-search: 0 1px 6px rgba(32, 33, 36, 0.16);
+      --shadow-search-hover: 0 4px 16px rgba(32, 33, 36, 0.18);
+      --shadow-card: 0 1px 3px rgba(32, 33, 36, 0.08), 0 1px 2px rgba(32, 33, 36, 0.04);
+      --shadow-popover: 0 10px 30px rgba(32, 33, 36, 0.18), 0 2px 8px rgba(32, 33, 36, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: "Pretendard GOV", "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", "맑은 고딕", Roboto, "Segoe UI", sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background-color: #ffffff;
+      color: var(--text);
+      line-height: 1.5;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      padding-left: env(safe-area-inset-left);
+      padding-right: env(safe-area-inset-right);
+    }
+
+    body.portal-home {
+      background: radial-gradient(circle at 50% 0%, #f4f8ff 0%, #ffffff 42%, #ffffff 100%);
+    }
+
+    body.portal-results {
+      background-color: #f8f9fa;
+    }
+
+    /* =========================================================================
+       1. 포털 상단 유틸리티 바 (Google 메인 스타일)
+       ========================================================================= */
+    .portal-topbar {
+      width: 100%;
+      padding: 0.75rem 1.5rem;
+      padding-top: calc(0.75rem + env(safe-area-inset-top));
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      position: relative;
+      z-index: 60;
+    }
+
+    body.portal-results .portal-topbar {
+      display: none;
+    }
+
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 1.15rem;
+      flex-wrap: wrap;
+    }
+
+    .topbar-link {
+      font-size: 0.84rem;
+      color: var(--text-secondary);
+      text-decoration: none;
+      font-weight: 500;
+      transition: color 0.15s;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      cursor: pointer;
+      background: none;
+      border: none;
+      padding: 0.25rem 0.15rem;
+    }
+
+    .topbar-link:hover {
+      color: var(--kgs-blue);
+      text-decoration: underline;
+    }
+
+    .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    /* 주간 자동갱신 상태 배지 (상단 우측) */
+    .sync-status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.38rem 0.78rem;
+      border-radius: 9999px;
+      background: #f1f6ff;
+      border: 1px solid #d2e3fc;
+      color: var(--kgs-navy);
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .sync-status-pill:hover {
+      background: #e3eeff;
+      border-color: #aecbfa;
+      box-shadow: 0 1px 4px rgba(26, 115, 232, 0.15);
+    }
+
+    .sync-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #10b981;
+      flex-shrink: 0;
+      box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.2);
+    }
+
+    .sync-dot.warn { background: #f59e0b; box-shadow: 0 0 0 2px rgba(245, 158, 11, 0.22); }
+    .sync-dot.fail { background: #ef4444; box-shadow: 0 0 0 2px rgba(239, 68, 68, 0.22); }
+
+    /* =========================================================================
+       2. 날씨 아이콘 & 팝오버 위젯 (요구사항 5)
+       ========================================================================= */
+    .weather-widget-wrap {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .weather-icon-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.42rem;
+      height: 38px;
+      padding: 0 0.8rem 0 0.55rem;
+      border-radius: 9999px;
+      border: 1px solid var(--border);
+      background: #ffffff;
+      color: var(--text);
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      box-shadow: 0 1px 2px rgba(32, 33, 36, 0.05);
+      white-space: nowrap;
+    }
+
+    .weather-icon-btn:hover {
+      background: #f8fbff;
+      border-color: #93c5fd;
+      box-shadow: 0 2px 8px rgba(26, 115, 232, 0.14);
+    }
+
+    .weather-icon-btn.active {
+      border-color: var(--kgs-blue);
+      background: #eef4ff;
+    }
+
+    .weather-svg-slot {
+      width: 24px;
+      height: 24px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .weather-temp-label {
+      font-weight: 700;
+      font-size: 0.86rem;
+      color: var(--kgs-navy);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .weather-city-label {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .weather-popover {
+      position: fixed;
+      top: 62px;
+      right: 1.5rem;
+      width: 320px;
+      max-width: calc(100vw - 2rem);
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      box-shadow: var(--shadow-popover);
+      z-index: 200;
+      display: none;
+      overflow: hidden;
+      animation: fadeSlideDown 0.18s ease;
+    }
+
+    .weather-popover.open {
+      display: block;
+    }
+
+    .weather-pop-header {
+      padding: 1rem 1.15rem 0.85rem;
+      background: linear-gradient(135deg, #003876 0%, #1a73e8 100%);
+      color: #ffffff;
+    }
+
+    .weather-pop-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 0.65rem;
+    }
+
+    .weather-city-select {
+      background: rgba(255, 255, 255, 0.18);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      border-radius: 8px;
+      padding: 0.28rem 0.55rem;
+      font-size: 0.8rem;
+      font-weight: 600;
+      outline: none;
+      cursor: pointer;
+    }
+
+    .weather-city-select option {
+      color: #111827;
+      background: #ffffff;
+    }
+
+    .weather-pop-actions {
+      display: flex;
+      gap: 0.3rem;
+    }
+
+    .weather-mini-btn {
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      color: #ffffff;
+      border-radius: 8px;
+      padding: 0.25rem 0.5rem;
+      font-size: 0.74rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+
+    .weather-mini-btn:hover {
+      background: rgba(255, 255, 255, 0.28);
+    }
+
+    .weather-current-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.85rem;
+    }
+
+    .weather-current-main {
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+    }
+
+    .weather-big-icon {
+      width: 52px;
+      height: 52px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(255, 255, 255, 0.14);
+      border-radius: 14px;
+    }
+
+    .weather-big-temp {
+      font-size: 2rem;
+      font-weight: 800;
+      line-height: 1.05;
+      letter-spacing: -0.5px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .weather-big-desc {
+      font-size: 0.86rem;
+      color: rgba(255, 255, 255, 0.92);
+      font-weight: 600;
+      margin-top: 2px;
+    }
+
+    .weather-metrics {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.45rem;
+      padding: 0.8rem 1rem;
+      background: #f8fafc;
+      border-bottom: 1px solid var(--border-light);
+      text-align: center;
+    }
+
+    .weather-metric-item {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .weather-metric-label {
+      font-size: 0.71rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .weather-metric-val {
+      font-size: 0.84rem;
+      color: var(--kgs-navy);
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .weather-forecast-list {
+      padding: 0.75rem 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+    }
+
+    .weather-forecast-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+      padding: 0.22rem 0.15rem;
+    }
+
+    .weather-pop-footer {
+      padding: 0.65rem 1rem;
+      border-top: 1px solid var(--border-light);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.73rem;
+      color: var(--text-muted);
+      background: #ffffff;
+    }
+
+    .weather-pop-footer a {
+      color: var(--kgs-blue);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .weather-pop-footer a:hover {
+      text-decoration: underline;
+    }
+
+    /* 상단 원형 아이콘 버튼 */
+    .icon-circle-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-secondary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background 0.15s, color 0.15s;
+    }
+
+    .icon-circle-btn:hover {
+      background: var(--surface-hover);
+      color: var(--kgs-navy);
+    }
+
+    /* =========================================================================
+       3. 포털 메인 히어로 섹션 (Google 검색 포털 스타일)
+       ========================================================================= */
+    .portal-hero {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem 1.25rem 3.5rem;
+      width: 100%;
+      max-width: 820px;
+      margin: 0 auto;
+    }
+
+    body.portal-results .portal-hero {
+      display: none;
+    }
+
+    .portal-brand {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      margin-bottom: 1.85rem;
+    }
+
+    .portal-brand-row {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .kgs-emblem-lg {
+      width: 52px;
+      height: 52px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #003876 0%, #1a73e8 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: #ffffff;
+      box-shadow: 0 6px 18px rgba(0, 56, 118, 0.22);
+      flex-shrink: 0;
+      line-height: 1.05;
+    }
+
+    .kgs-emblem-lg .e-top {
+      font-size: 0.62rem;
+      font-weight: 700;
+      color: #bae6fd;
+      letter-spacing: 0.7px;
+    }
+
+    .kgs-emblem-lg .e-main {
+      font-size: 1.25rem;
+      font-weight: 800;
+    }
+
+    .portal-wordmark {
+      font-size: clamp(1.9rem, 4.2vw, 2.75rem);
+      font-weight: 800;
+      letter-spacing: -1.1px;
+      color: var(--kgs-navy);
+      line-height: 1.15;
+    }
+
+    .portal-wordmark .accent {
+      color: var(--kgs-blue);
+    }
+
+    .portal-subtitle {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      font-weight: 500;
+      letter-spacing: -0.2px;
+    }
+
+    /* 구글 스타일 알약(Pill) 검색창 */
+    .portal-search-wrap {
+      width: 100%;
+      max-width: 640px;
+      position: relative;
+      margin-bottom: 1.35rem;
+    }
+
+    .pill-search-box {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 9999px;
+      padding: 0.35rem 0.55rem 0.35rem 1.25rem;
+      box-shadow: 0 2px 8px rgba(32, 33, 36, 0.08);
+      transition: box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+
+    .pill-search-box:hover,
+    .pill-search-box:focus-within {
+      box-shadow: var(--shadow-search-hover);
+      border-color: rgba(223, 225, 229, 0);
+    }
+
+    .pill-search-icon {
+      color: #9aa0a6;
+      display: inline-flex;
+      align-items: center;
+      margin-right: 0.75rem;
+      flex-shrink: 0;
+    }
+
+    .pill-search-input {
+      flex: 1;
+      border: none;
+      outline: none;
+      font-size: 1rem;
+      color: var(--text);
+      background: transparent;
+      padding: 0.62rem 0;
+      min-width: 0;
+    }
+
+    .pill-search-input::placeholder {
+      color: #80868b;
+    }
+
+    .pill-clear-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      cursor: pointer;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.95rem;
+      margin-right: 0.2rem;
+    }
+
+    .pill-clear-btn:hover {
+      background: var(--surface-hover);
+      color: var(--text);
+    }
+
+    .pill-submit-btn {
+      height: 40px;
+      padding: 0 1.1rem;
+      border-radius: 9999px;
+      border: none;
+      background: var(--kgs-blue);
+      color: #ffffff;
+      font-size: 0.86rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.15s ease;
+      flex-shrink: 0;
+    }
+
+    .pill-submit-btn:hover {
+      background: var(--kgs-blue-hover);
+    }
+
+    /* 실시간 검색어 추천 드롭다운 */
+    .hero-suggest-box {
+      position: absolute;
+      top: calc(100% + 6px);
+      left: 0;
+      right: 0;
+      background: #ffffff;
+      border: 1px solid var(--border-light);
+      border-radius: 20px;
+      box-shadow: var(--shadow-popover);
+      z-index: 90;
+      display: none;
+      overflow: hidden;
+      padding: 0.45rem 0;
+    }
+
+    .hero-suggest-box.open {
+      display: block;
+    }
+
+    .suggest-item {
+      padding: 0.6rem 1.2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      cursor: pointer;
+      transition: background 0.12s;
+      font-size: 0.87rem;
+    }
+
+    .suggest-item:hover {
+      background: #f1f5f9;
+    }
+
+    .suggest-item-main {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .suggest-title {
+      font-weight: 600;
+      color: var(--text);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .suggest-meta {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+
+    .suggest-footer {
+      border-top: 1px solid var(--border-light);
+      padding: 0.6rem 1.2rem;
+      text-align: center;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--kgs-blue);
+      cursor: pointer;
+      background: #f8fbff;
+    }
+
+    .suggest-footer:hover {
+      background: #eef4ff;
+    }
+
+    /* 구글 스타일 듀얼 액션 버튼 */
+    .portal-cta-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      margin-bottom: 2.15rem;
+    }
+
+    .portal-cta-btn {
+      padding: 0.62rem 1.35rem;
+      border-radius: 8px;
+      border: 1px solid #f1f3f4;
+      background: #f8f9fa;
+      color: #3c4043;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .portal-cta-btn:hover {
+      border-color: #dadce0;
+      box-shadow: 0 1px 3px rgba(32, 33, 36, 0.1);
+      color: var(--kgs-navy);
+      background: #ffffff;
+    }
+
+    .portal-cta-btn.primary {
+      background: #eef4ff;
+      border-color: #d2e3fc;
+      color: var(--kgs-navy);
+    }
+
+    .portal-cta-btn.primary:hover {
+      background: #e1ecff;
+      border-color: #93c5fd;
+    }
+
+    /* 포털 퀵 바로가기 타일 (Google Chrome 새 탭 / 포털 스타일) */
+    .portal-shortcuts {
+      width: 100%;
+      max-width: 680px;
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 0.65rem;
+      margin-bottom: 1.9rem;
+    }
+
+    .shortcut-tile {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.48rem;
+      padding: 0.8rem 0.4rem;
+      border-radius: 14px;
+      border: 1px solid transparent;
+      background: transparent;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      text-align: center;
+    }
+
+    .shortcut-tile:hover {
+      background: #f1f5f9;
+      border-color: #e2e8f0;
+      transform: translateY(-2px);
+    }
+
+    .shortcut-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      font-weight: 800;
+      background: #f1f5f9;
+      color: var(--kgs-navy);
+      transition: transform 0.18s ease;
+    }
+
+    .shortcut-tile:hover .shortcut-icon {
+      transform: scale(1.06);
+    }
+
+    .sc-active .shortcut-icon { background: #ecfdf5; color: #0d7a5f; }
+    .sc-ended .shortcut-icon { background: #f1f5f9; color: #475569; }
+    .sc-spec .shortcut-icon { background: #eff6ff; color: #1d4ed8; }
+    .sc-temp .shortcut-icon { background: #fffbeb; color: #b45309; }
+    .sc-liq .shortcut-icon { background: #ecfeff; color: #0e7490; }
+    .sc-infra .shortcut-icon { background: #eef2ff; color: #4338ca; }
+
+    .shortcut-label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.25;
+    }
+
+    .shortcut-count {
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* 메인 하단 주간 자동 최신화 요약 바 */
+    .hero-sync-card {
+      width: 100%;
+      max-width: 640px;
+      background: #f8fafc;
+      border: 1px solid var(--border-light);
+      border-radius: 14px;
+      padding: 0.75rem 1.05rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .hero-sync-card:hover {
+      background: #f1f6ff;
+      border-color: #c7dafa;
+    }
+
+    .hero-sync-info {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      flex-wrap: wrap;
+    }
+
+    .hero-sync-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+      padding: 0.16rem 0.52rem;
+      border-radius: 9999px;
+      font-size: 0.73rem;
+      font-weight: 700;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      color: var(--kgs-navy);
+    }
+
+    .hero-sync-chip.added {
+      background: #eff6ff;
+      border-color: #bfdbfe;
+      color: #1d4ed8;
+    }
+
+    .hero-sync-chip.changed {
+      background: #ecfdf5;
+      border-color: #a7f3d0;
+      color: #047857;
+    }
+
+    /* =========================================================================
+       4. 검색 결과 / 대시보드 뷰 상단 헤더 (Google 검색결과 페이지 스타일)
+       ========================================================================= */
+    .results-header {
+      background: #ffffff;
+      border-bottom: 1px solid var(--border-light);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      padding-top: env(safe-area-inset-top);
+      box-shadow: 0 1px 4px rgba(32, 33, 36, 0.04);
+      display: none;
+    }
+
+    body.portal-results .results-header {
+      display: block;
+    }
+
+    .results-header-top {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 0.8rem 1.75rem 0.65rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.25rem;
+      flex-wrap: wrap;
+    }
+
+    .results-brand-search {
+      display: flex;
+      align-items: center;
+      gap: 1.2rem;
+      flex: 1;
+      min-width: 280px;
+    }
+
+    .mini-logo-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      background: none;
+      border: none;
+      cursor: pointer;
+      text-align: left;
+      padding: 0.2rem 0.35rem;
+      border-radius: 8px;
+      flex-shrink: 0;
+      transition: background 0.15s;
+    }
+
+    .mini-logo-btn:hover {
+      background: var(--surface-subtle);
+    }
+
+    .kgs-emblem-sm {
+      width: 36px;
+      height: 36px;
+      border-radius: 9px;
+      background: linear-gradient(135deg, #003876 0%, #1a73e8 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: #ffffff;
+      line-height: 1.02;
+    }
+
+    .kgs-emblem-sm .e-top { font-size: 0.52rem; font-weight: 700; color: #bae6fd; }
+    .kgs-emblem-sm .e-main { font-size: 0.92rem; font-weight: 800; }
+
+    .mini-logo-text {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--kgs-navy);
+      letter-spacing: -0.5px;
+      white-space: nowrap;
+    }
+
+    .mini-logo-text span {
+      color: var(--kgs-blue);
+    }
+
+    .results-search-box {
+      flex: 1;
+      max-width: 580px;
+      display: flex;
+      align-items: center;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 9999px;
+      padding: 0.22rem 0.5rem 0.22rem 1rem;
+      box-shadow: 0 1px 4px rgba(32, 33, 36, 0.08);
+      transition: box-shadow 0.15s, border-color 0.15s;
+    }
+
+    .results-search-box:focus-within {
+      box-shadow: 0 2px 10px rgba(26, 115, 232, 0.16);
+      border-color: #93c5fd;
+    }
+
+    .results-search-input {
+      flex: 1;
+      border: none;
+      outline: none;
+      font-size: 0.92rem;
+      padding: 0.45rem 0;
+      color: var(--text);
+      min-width: 0;
+    }
+
+    .results-header-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      flex-wrap: wrap;
+    }
+
+    /* Google 스타일 가로 탭 네비게이션 */
+    .results-tabs-bar {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 0 1.75rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .google-tabs {
+      display: flex;
+      align-items: center;
+      gap: 0.25rem;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    .google-tabs::-webkit-scrollbar { display: none; }
+
+    .g-tab {
+      padding: 0.62rem 0.85rem;
+      border: none;
+      background: none;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      cursor: pointer;
+      position: relative;
+      white-space: nowrap;
+      transition: color 0.15s;
+    }
+
+    .g-tab:hover {
+      color: var(--kgs-blue);
+    }
+
+    .g-tab.active {
+      color: var(--kgs-blue);
+      font-weight: 700;
+    }
+
+    .g-tab.active::after {
+      content: '';
+      position: absolute;
+      left: 0.65rem;
+      right: 0.65rem;
+      bottom: 0;
+      height: 3px;
+      background: var(--kgs-blue);
+      border-radius: 3px 3px 0 0;
+    }
+
+    .g-tab-divider {
+      width: 1px;
+      height: 16px;
+      background: var(--border);
+      margin: 0 0.35rem;
+      flex-shrink: 0;
+    }
+
+    .results-tab-tools {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding-bottom: 0.35rem;
+    }
+
+    /* =========================================================================
+       5. 검색 결과 / 대시보드 본문 영역
+       ========================================================================= */
+    main#dashboardMain {
+      max-width: 1440px;
+      margin: 1.15rem auto 2rem;
+      padding: 0 1.75rem;
+      flex: 1;
+      width: 100%;
+      display: none;
+    }
+
+    body.portal-results main#dashboardMain {
+      display: block;
+    }
+
+    /* 공통 버튼 스타일 */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.32rem;
+      padding: 0.45rem 0.82rem;
+      border-radius: 8px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      border: 1px solid var(--border-strong);
+      background: #ffffff;
+      color: var(--text-secondary);
+      text-decoration: none;
+      line-height: 1.2;
+      white-space: nowrap;
+    }
+
+    .btn:hover {
+      background: #f8fafc;
+      border-color: var(--kgs-blue);
+      color: var(--kgs-navy);
+    }
+
+    .btn-primary {
+      background: var(--kgs-blue);
+      color: #ffffff;
+      border-color: var(--kgs-blue);
+    }
+
+    .btn-primary:hover {
+      background: var(--kgs-blue-hover);
+      border-color: var(--kgs-blue-hover);
+      color: #ffffff;
+    }
+
+    .btn-navy {
+      background: var(--kgs-navy);
+      color: #ffffff;
+      border-color: var(--kgs-navy);
+    }
+
+    .btn-navy:hover {
+      background: var(--kgs-navy-dark);
+      border-color: var(--kgs-navy-dark);
+      color: #ffffff;
+    }
+
+    .btn-excel {
+      color: #166534;
+      border-color: #86efac;
+    }
+
+    .btn-excel:hover {
+      background: #f0fdf4;
+      border-color: #166534;
+      color: #14532d;
+    }
+
+    .btn-sync.syncing {
+      background: #64748b !important;
+      border-color: #64748b !important;
+      color: #ffffff !important;
+      cursor: wait;
+      pointer-events: none;
+    }
+
+    .spin {
+      display: inline-block;
+      animation: spin 1s linear infinite;
+    }
+
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    @keyframes fadeSlideDown {
+      from { opacity: 0; transform: translateY(-6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* 통계 KPI 요약 스트립 */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 0.75rem;
+      margin-bottom: 1rem;
+    }
+
+    .stat-card {
+      background: #ffffff;
+      padding: 0.85rem 1rem;
+      border-radius: 12px;
+      box-shadow: var(--shadow-card);
+      border: 1px solid var(--border-light);
+      display: flex;
+      flex-direction: column;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .stat-card:hover {
+      border-color: #93c5fd;
+      box-shadow: 0 4px 12px rgba(26, 115, 232, 0.1);
+      transform: translateY(-1px);
+    }
+
+    .stat-label {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      font-weight: 700;
+    }
+
+    .stat-value {
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: var(--kgs-navy);
+      margin-top: 0.2rem;
+      display: flex;
+      align-items: baseline;
+      gap: 0.22rem;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .stat-value small {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .stat-sub {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      margin-top: 0.2rem;
+    }
+
+    /* 상세 필터 패널 (연도 + 핵심분야 + 공식 바로가기) */
+    .filter-drawer {
+      background: #ffffff;
+      border: 1px solid var(--border-light);
+      border-radius: 12px;
+      padding: 0.9rem 1.1rem;
+      margin-bottom: 0.95rem;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+    }
+
+    .filter-drawer.collapsed {
+      display: none;
+    }
+
+    .chip-container {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.38rem;
+      align-items: center;
+    }
+
+    .chip-label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--kgs-navy);
+      margin-right: 0.2rem;
+      min-width: 56px;
+    }
+
+    .chip {
+      padding: 0.28rem 0.68rem;
+      border-radius: 9999px;
+      font-size: 0.77rem;
+      font-weight: 500;
+      border: 1px solid var(--border);
+      background: #ffffff;
+      color: var(--text-secondary);
+      cursor: pointer;
+      transition: all 0.14s ease;
+      user-select: none;
+    }
+
+    .chip:hover {
+      background: #eef4ff;
+      border-color: #93c5fd;
+      color: var(--kgs-navy);
+    }
+
+    .chip.active {
+      background: var(--kgs-navy);
+      color: #ffffff;
+      border-color: var(--kgs-navy);
+      font-weight: 600;
+    }
+
+    .chip.chip-tag.active {
+      background: var(--kgs-blue);
+      border-color: var(--kgs-blue);
+      color: #ffffff;
+    }
+
+    /* 검색 결과 메타 바 */
+    .results-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.65rem;
+      padding: 0 0.15rem;
+      font-size: 0.84rem;
+      color: var(--text-secondary);
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .results-bar b {
+      color: var(--kgs-blue);
+      font-weight: 800;
+    }
+
+    .results-bar-right {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .select-custom {
+      padding: 0.42rem 0.72rem;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      background: #ffffff;
+      font-size: 0.8rem;
+      color: var(--text);
+      font-weight: 600;
+      outline: none;
+      cursor: pointer;
+    }
+
+    .view-toggle {
+      display: flex;
+      background: #f1f3f4;
+      border-radius: 8px;
+      padding: 2px;
+    }
+
+    .view-btn {
+      padding: 0.34rem 0.68rem;
+      border: none;
+      background: none;
+      cursor: pointer;
+      border-radius: 6px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      transition: all 0.15s;
+    }
+
+    .view-btn.active {
+      background: #ffffff;
+      color: var(--kgs-navy);
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+    }
+
+    /* 테이블 뷰 */
+    .table-card {
+      background: #ffffff;
+      border-radius: 12px;
+      box-shadow: var(--shadow-card);
+      border: 1px solid var(--border-light);
+      overflow: hidden;
+    }
+
+    .table-container {
+      overflow-x: auto;
+      max-height: 700px;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.86rem;
+    }
+
+    thead {
+      background: #f8fafc;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    th {
+      padding: 0.78rem 0.88rem;
+      font-weight: 700;
+      color: var(--kgs-navy);
+      white-space: nowrap;
+      font-size: 0.8rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    tbody tr {
+      border-bottom: 1px solid #eef0f3;
+      transition: background-color 0.12s ease;
+      cursor: pointer;
+    }
+
+    tbody tr:hover {
+      background-color: #f4f8ff;
+    }
+
+    td {
+      padding: 0.78rem 0.88rem;
+      vertical-align: middle;
+      color: var(--text);
+    }
+
+    .td-no {
+      font-weight: 600;
+      color: var(--text-muted);
+      text-align: center;
+      width: 54px;
+    }
+
+    .td-date {
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+      color: var(--text-secondary);
+      font-size: 0.83rem;
+      text-align: center;
+      font-weight: 600;
+    }
+
+    .td-company {
+      font-weight: 700;
+      color: var(--text);
+      min-width: 135px;
+      max-width: 195px;
+    }
+
+    .td-title {
+      font-weight: 600;
+      color: var(--kgs-navy);
+      min-width: 260px;
+    }
+
+    .td-reg {
+      color: var(--text-secondary);
+      font-size: 0.81rem;
+      max-width: 270px;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      line-height: 1.45;
+    }
+
+    /* 배지 스타일 */
+    .badge {
+      display: inline-block;
+      padding: 0.18rem 0.5rem;
+      border-radius: 6px;
+      font-size: 0.73rem;
+      font-weight: 700;
+      white-space: nowrap;
+      line-height: 1.3;
+    }
+
+    .badge-spec { background: #eff6ff; color: #1d4ed8; border: 1px solid #bfdbfe; }
+    .badge-temp { background: #fffbeb; color: #b45309; border: 1px solid #fde68a; }
+    .badge-motir { background: #f0f9ff; color: #0369a1; border: 1px solid #bae6fd; font-size: 0.69rem; padding: 0.12rem 0.4rem; }
+    .badge-cert { background: #f8fafc; color: #334155; border: 1px solid #cbd5e1; font-size: 0.69rem; padding: 0.12rem 0.4rem; font-variant-numeric: tabular-nums; }
+    .badge-active { background: var(--success-bg); color: var(--success); border: 1px solid var(--success-border); }
+    .badge-extended { background: #eff6ff; color: #1d4ed8; border: 1px solid #93c5fd; }
+    .badge-ended { background: #f1f5f9; color: #475569; border: 1px solid #cbd5e1; }
+    .badge-ended-law { background: var(--danger-bg); color: var(--danger); border: 1px solid var(--danger-border); }
+    .badge-revoked { background: #450a0a; color: #fecaca; border: 1px solid #ef4444; }
+
+    tr.row-ended { background-color: #fafbfc; }
+    tr.row-ended .td-title { color: #475569; }
+
+    /* 카드 뷰 */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+      gap: 0.9rem;
+    }
+
+    .case-card {
+      background: #ffffff;
+      border-radius: 12px;
+      border: 1px solid var(--border-light);
+      box-shadow: var(--shadow-card);
+      padding: 1.1rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: all 0.15s ease;
+      cursor: pointer;
+    }
+
+    .case-card:hover {
+      box-shadow: 0 6px 18px rgba(32, 33, 36, 0.1);
+      border-color: #93c5fd;
+      transform: translateY(-1px);
+    }
+
+    .case-card.card-ended { background: #fafbfc; }
+    .card-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem; gap: 0.4rem; }
+    .card-company { font-size: 0.81rem; font-weight: 700; color: var(--text-secondary); margin-bottom: 0.2rem; }
+    .card-date { font-size: 0.77rem; font-variant-numeric: tabular-nums; color: var(--text-muted); font-weight: 600; white-space: nowrap; }
+    .card-title { font-size: 0.98rem; font-weight: 700; color: var(--kgs-navy); margin-bottom: 0.65rem; line-height: 1.4; }
+    .card-summary { font-size: 0.82rem; color: var(--text); background: #f8fafc; padding: 0.58rem 0.75rem; border-radius: 8px; margin-bottom: 0.65rem; border-left: 3px solid var(--kgs-blue); display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; line-height: 1.45; }
+    .card-reg { font-size: 0.78rem; color: var(--text-secondary); margin-bottom: 0.65rem; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+    .card-footer { display: flex; justify-content: space-between; align-items: center; padding-top: 0.6rem; border-top: 1px solid #eef0f3; margin-top: auto; }
+    .card-no { font-size: 0.75rem; color: var(--text-muted); font-weight: 600; }
+    .card-btn { font-size: 0.78rem; color: var(--kgs-blue); font-weight: 700; background: none; border: none; cursor: pointer; }
+
+    /* =========================================================================
+       6. 모달 팝업 (과제 상세 / 주간 자동 최신화 현황 / 수동 동기화 안내)
+       ========================================================================= */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.5);
+      -webkit-backdrop-filter: blur(3px);
+      backdrop-filter: blur(3px);
+      z-index: 150;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      animation: fadeIn 0.15s ease;
+    }
+
+    .modal-content {
+      background: #ffffff;
+      border-radius: 16px;
+      border: 1px solid var(--border-light);
+      width: 100%;
+      max-width: 840px;
+      max-height: 90vh;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 24px 48px -12px rgba(0, 0, 0, 0.25);
+      animation: slideUp 0.2s ease;
+      overflow: hidden;
+    }
+
+    .modal-header {
+      padding: 1.15rem 1.5rem;
+      background: linear-gradient(135deg, #003876 0%, #004ea2 100%);
+      color: #ffffff;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 1rem;
+    }
+
+    .modal-header h2 {
+      font-size: 1.15rem;
+      font-weight: 700;
+      line-height: 1.4;
+      margin-top: 0.35rem;
+    }
+
+    .modal-close {
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      color: #ffffff;
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 1.05rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: background 0.15s;
+    }
+
+    .modal-close:hover { background: rgba(255, 255, 255, 0.28); }
+
+    .modal-body {
+      padding: 1.4rem 1.5rem;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      display: flex;
+      flex-direction: column;
+      gap: 1.1rem;
+    }
+
+    .detail-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 0.85rem;
+      background: #f8fafc;
+      padding: 1rem 1.15rem;
+      border-radius: 10px;
+      border: 1px solid var(--border-light);
+    }
+
+    .detail-item-title { font-size: 0.75rem; font-weight: 700; color: var(--text-muted); }
+    .detail-item-val { font-size: 0.9rem; font-weight: 700; color: var(--text); margin-top: 0.2rem; }
+    .section-title { font-size: 0.9rem; font-weight: 700; color: var(--kgs-navy); display: flex; align-items: center; gap: 0.4rem; margin-bottom: 0.35rem; }
+
+    .detail-box {
+      background: #ffffff;
+      border: 1px solid var(--border-light);
+      border-radius: 10px;
+      padding: 0.95rem 1.1rem;
+      font-size: 0.87rem;
+      color: var(--text-secondary);
+      line-height: 1.6;
+      white-space: pre-wrap;
+    }
+
+    .detail-box.conditions { background: #fcfcfd; border-left: 3px solid var(--kgs-blue); max-height: 300px; overflow-y: auto; }
+    .detail-box.regulation { border-left: 3px solid #dc2626; background: #fffafa; color: #7f1d1d; }
+
+    .modal-footer {
+      padding: 0.9rem 1.5rem;
+      background: #f8fafc;
+      border-top: 1px solid var(--border-light);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .sync-kpi-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.7rem;
+    }
+
+    .sync-kpi-box {
+      background: #f8fafc;
+      border: 1px solid var(--border-light);
+      border-radius: 10px;
+      padding: 0.8rem 0.95rem;
+    }
+
+    .sync-kpi-box .k-label { font-size: 0.74rem; color: var(--text-muted); font-weight: 700; }
+    .sync-kpi-box .k-val { font-size: 1.2rem; font-weight: 800; color: var(--kgs-navy); margin-top: 0.2rem; }
+    .sync-kpi-box .k-sub { font-size: 0.72rem; color: var(--text-muted); margin-top: 0.15rem; }
+
+    .source-status-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .source-status-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.6rem;
+      padding: 0.65rem 0.85rem;
+      background: #f8fafc;
+      border: 1px solid var(--border-light);
+      border-radius: 10px;
+      font-size: 0.81rem;
+      flex-wrap: wrap;
+    }
+
+    .source-status-row.src-fail { background: #fff7ed; border-color: #fdba74; }
+
+    .change-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+      max-height: 210px;
+      overflow-y: auto;
+    }
+
+    .change-item {
+      padding: 0.6rem 0.85rem;
+      border-radius: 8px;
+      border: 1px solid var(--border-light);
+      background: #ffffff;
+      font-size: 0.81rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 3.5rem 1rem;
+      color: var(--text-muted);
+      background: #ffffff;
+      border: 1px solid var(--border-light);
+      border-radius: 12px;
+    }
+
+    .empty-state h3 { font-size: 1.05rem; color: var(--kgs-navy); margin-bottom: 0.4rem; }
+
+    /* 푸터 (Google 스타일 심플 하단 바) */
+    footer {
+      background: #f2f2f2;
+      border-top: 1px solid #e4e4e4;
+      padding: 0.95rem 1.75rem;
+      padding-bottom: calc(0.95rem + env(safe-area-inset-bottom));
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-top: auto;
+    }
+
+    .footer-inner {
+      max-width: 1440px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+    }
+
+    .footer-links {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.55rem;
+      color: var(--text-secondary);
+    }
+
+    .footer-links a {
+      color: var(--text-secondary);
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .footer-links a:hover {
+      color: var(--kgs-blue);
+      text-decoration: underline;
+    }
+
+    .footer-meta {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      color: #6b7280;
+      font-size: 0.75rem;
+    }
+
+    /* 토스트 */
+    .toast {
+      position: fixed;
+      bottom: calc(1.75rem + env(safe-area-inset-bottom));
+      left: 50%;
+      transform: translateX(-50%) translateY(100px);
+      background: #202124;
+      color: #ffffff;
+      padding: 0.75rem 1.35rem;
+      border-radius: 9999px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+      z-index: 9999;
+      max-width: 92vw;
+    }
+
+    .toast.show { transform: translateX(-50%) translateY(0); opacity: 1; }
+
+    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+    @keyframes slideUp { from { transform: translateY(14px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+
+    /* 반응형 레이아웃 */
+    @media (max-width: 1024px) {
+      .stats-grid { grid-template-columns: repeat(3, 1fr); }
+      .results-header-top { padding: 0.75rem 1rem 0.55rem; }
+      .results-tabs-bar { padding: 0 1rem; }
+      main#dashboardMain { padding: 0 1rem; }
+    }
+
+    @media (max-width: 720px) {
+      .portal-topbar { padding: 0.65rem 1rem; padding-top: calc(0.65rem + env(safe-area-inset-top)); }
+      .topbar-left { gap: 0.65rem; }
+      .topbar-link.hide-mobile { display: none; }
+      .sync-status-pill .sync-text-full { display: none; }
+      .weather-city-label { display: none; }
+      .portal-shortcuts { grid-template-columns: repeat(3, 1fr); gap: 0.45rem; }
+      .stats-grid { grid-template-columns: repeat(2, 1fr); gap: 0.55rem; }
+      .sync-kpi-row { grid-template-columns: 1fr; }
+      .pill-search-input, .results-search-input { font-size: 16px; }
+      .results-brand-search { flex-direction: column; align-items: stretch; gap: 0.6rem; }
+      .results-search-box { max-width: none; }
+      .cards-grid { grid-template-columns: 1fr; }
+      .modal-header, .modal-body, .modal-footer { padding: 1rem; }
+      .footer-inner { flex-direction: column; align-items: flex-start; }
+    }
+
+    @media print {
+      .portal-topbar, .portal-hero, .results-header, .filter-drawer, .btn, .modal-backdrop, .weather-popover { display: none !important; }
+      body { background: #ffffff !important; }
+      main#dashboardMain { display: block !important; margin: 0; padding: 0; }
+      .table-card { box-shadow: none; border: 1px solid #ccc; }
+      .table-container { max-height: none; }
+    }
+  </style>
+</head>
+<body class="portal-home">
+
+  <!-- =======================================================================
+       1. 포털 메인 상단 유틸리티 바 (Google 스타일 + 날씨 아이콘)
+       ======================================================================= -->
+  <nav class="portal-topbar" aria-label="포털 상단 메뉴">
+    <div class="topbar-left">
+      <a class="topbar-link" href="https://www.motir.go.kr/kor/article/ATCLc01b2801b?searchCondition=1&searchKeyword=%EA%B7%9C%EC%A0%9C%EC%83%8C%EB%93%9C%EB%B0%95%EC%8A%A4" target="_blank" rel="noopener noreferrer">산업통상부 공고</a>
+      <a class="topbar-link" href="https://sandbox.kiat.or.kr/front/pstmng/selectCtlExeLibPage.do" target="_blank" rel="noopener noreferrer">KIAT 포털</a>
+      <a class="topbar-link hide-mobile" href="산업융합_규제샌드박스_특례현황.xlsx" download>원본 엑셀(XLSX)</a>
+      <button type="button" class="topbar-link hide-mobile" onclick="openResultsView()">전체 현황표</button>
+    </div>
+    <div class="topbar-right">
+      <button type="button" class="sync-status-pill" id="homeSyncPill" onclick="openSyncStatusModal()" title="매주 월요일 오전 09:00 웹저장소 자동 최신화 현황 확인">
+        <span class="sync-dot" id="homeSyncDot"></span>
+        <span class="sync-text-full">매주 월 09:00 자동갱신</span>
+        <span class="sync-text-short" style="display:none;">자동갱신</span>
+      </button>
+
+      <!-- 날씨 아이콘 버튼 (메인화면 필수 위젯) -->
+      <div class="weather-widget-wrap">
+        <button type="button" class="weather-icon-btn" id="weatherBtnHome" onclick="toggleWeatherPopover(event)" aria-label="날씨 확인" title="실시간 날씨 및 주간 예보 확인">
+          <span class="weather-svg-slot" id="weatherIconHome"></span>
+          <span class="weather-temp-label" id="weatherTempHome">--°</span>
+          <span class="weather-city-label" id="weatherCityHome">서울</span>
+        </button>
+      </div>
+
+      <button type="button" class="icon-circle-btn" onclick="shareDashboard()" title="웹사이트 주소 공유하기" aria-label="공유하기">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+      </button>
+    </div>
+  </nav>
+
+  <!-- =======================================================================
+       2. Google 스타일 검색 포털 메인 화면 (Hero)
+       ======================================================================= -->
+  <section class="portal-hero" aria-label="수소 규제특례 검색 메인">
+    <div class="portal-brand">
+      <div class="portal-brand-row">
+        <div class="kgs-emblem-lg" aria-hidden="true">
+          <span class="e-top">KGS</span>
+          <span class="e-main">H₂</span>
+        </div>
+        <h1 class="portal-wordmark">수소 <span class="accent">규제특례</span></h1>
+      </div>
+      <p class="portal-subtitle">한국가스안전공사 · 산업융합 규제샌드박스 수소 규제특례 통합 검색 포털</p>
+    </div>
+
+    <!-- 알약(Pill) 검색창 -->
+    <div class="portal-search-wrap">
+      <form class="pill-search-box" onsubmit="submitHeroSearch(event)" role="search">
+        <span class="pill-search-icon" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        </span>
+        <input type="text" id="heroSearchInput" class="pill-search-input" autocomplete="off"
+               placeholder="기업명, 과제명, 확인서번호, 실증상태, 관련 규제 검색..."
+               oninput="handleHeroTyping(this.value)"
+               onfocus="handleHeroFocus()">
+        <button type="button" id="heroClearBtn" class="pill-clear-btn" onclick="clearSearch()" aria-label="검색어 지우기">✕</button>
+        <button type="submit" class="pill-submit-btn">검색</button>
+      </form>
+      <div id="heroSuggestBox" class="hero-suggest-box" role="listbox"></div>
+    </div>
+
+    <!-- 듀얼 포털 버튼 -->
+    <div class="portal-cta-row">
+      <button type="button" class="portal-cta-btn primary" onclick="submitHeroSearch()">규제특례 검색</button>
+      <button type="button" class="portal-cta-btn" onclick="openAllCasesView()">
+        전체 현황 보기 (<span id="heroTotalBtnCount">0</span>건)
+      </button>
+    </div>
+
+    <!-- 퀵 카테고리 바로가기 타일 -->
+    <div class="portal-shortcuts" aria-label="주요 현황 바로가기">
+      <button type="button" class="shortcut-tile sc-active" onclick="openWithQuickFilter('status', '진행중')">
+        <span class="shortcut-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+        </span>
+        <span class="shortcut-label">실증 진행중</span>
+        <span class="shortcut-count" id="sc-active-cnt">0건</span>
+      </button>
+
+      <button type="button" class="shortcut-tile sc-ended" onclick="openWithQuickFilter('status', '종료')">
+        <span class="shortcut-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+        </span>
+        <span class="shortcut-label">실증 종료</span>
+        <span class="shortcut-count" id="sc-ended-cnt">0건</span>
+      </button>
+
+      <button type="button" class="shortcut-tile sc-spec" onclick="openWithQuickFilter('type', '실증특례')">
+        <span class="shortcut-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+        </span>
+        <span class="shortcut-label">실증특례</span>
+        <span class="shortcut-count" id="sc-spec-cnt">0건</span>
+      </button>
+
+      <button type="button" class="shortcut-tile sc-temp" onclick="openWithQuickFilter('type', '임시허가')">
+        <span class="shortcut-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        </span>
+        <span class="shortcut-label">임시허가</span>
+        <span class="shortcut-count" id="sc-temp-cnt">0건</span>
+      </button>
+
+      <button type="button" class="shortcut-tile sc-liq" onclick="openWithQuickFilter('tag', '액화수소')">
+        <span class="shortcut-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg>
+        </span>
+        <span class="shortcut-label">액화수소</span>
+        <span class="shortcut-count" id="sc-liq-cnt">0건</span>
+      </button>
+
+      <button type="button" class="shortcut-tile sc-infra" onclick="openWithQuickFilter('tag', '충전')">
+        <span class="shortcut-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+        </span>
+        <span class="shortcut-label">충전·모빌리티</span>
+        <span class="shortcut-count" id="sc-infra-cnt">0건</span>
+      </button>
+    </div>
+
+    <!-- 주간 자동 최신화(특례 추가 · 실증 진행 여부) 요약 바 -->
+    <div class="hero-sync-card" onclick="openSyncStatusModal()" role="button" tabindex="0" title="클릭하여 주간 자동 최신화 상세 이력 확인">
+      <div class="hero-sync-info">
+        <span style="font-weight:700; color:var(--kgs-navy);">최신화 현황</span>
+        <span id="heroLastSyncText">동기화 시간 확인중...</span>
+        <span class="hero-sync-chip added" id="heroAddedChip">특례 추가 +0건</span>
+        <span class="hero-sync-chip changed" id="heroStatusChangedChip">실증상태 변동 0건</span>
+      </div>
+      <span style="color:var(--kgs-blue); font-weight:700; white-space:nowrap;">상세보기 ›</span>
+    </div>
+  </section>
+
+  <!-- =======================================================================
+       3. 검색 결과 / 대시보드 상단 헤더 (Google 검색결과 스타일)
+       ======================================================================= -->
+  <header class="results-header">
+    <div class="results-header-top">
+      <div class="results-brand-search">
+        <button type="button" class="mini-logo-btn" onclick="goPortalHome()" title="검색 포털 메인화면으로 이동">
+          <span class="kgs-emblem-sm" aria-hidden="true">
+            <span class="e-top">KGS</span>
+            <span class="e-main">H₂</span>
+          </span>
+          <span class="mini-logo-text">수소 <span>규제특례</span></span>
+        </button>
+
+        <div class="results-search-box" role="search">
+          <span class="pill-search-icon" aria-hidden="true" style="margin-right:0.55rem;">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          </span>
+          <input type="text" id="searchInput" class="results-search-input"
+                 placeholder="기업명, 과제명, 확인서번호, 실증상태, 관련 규제 검색..."
+                 oninput="handleSearch(this.value)">
+          <button type="button" id="searchClear" class="pill-clear-btn" onclick="clearSearch()" aria-label="검색어 지우기">✕</button>
+        </div>
+      </div>
+
+      <div class="results-header-actions">
+        <button type="button" class="sync-status-pill" onclick="openSyncStatusModal()" title="주간 자동 최신화 현황 및 출처 상태 보기">
+          <span class="sync-dot" id="resultsSyncDot"></span>
+          <span id="resultsSyncLabel">월 09:00 자동갱신</span>
+        </button>
+
+        <!-- 결과 화면에서도 동일하게 접근 가능한 날씨 아이콘 -->
+        <div class="weather-widget-wrap">
+          <button type="button" class="weather-icon-btn" id="weatherBtnResults" onclick="toggleWeatherPopover(event)" aria-label="날씨 확인" title="실시간 날씨 및 주간 예보 확인">
+            <span class="weather-svg-slot" id="weatherIconResults"></span>
+            <span class="weather-temp-label" id="weatherTempResults">--°</span>
+          </button>
+        </div>
+
+        <button type="button" class="btn btn-excel" onclick="exportToCSV()" title="현재 필터 결과를 CSV로 다운로드">CSV 저장</button>
+        <a class="btn btn-navy" href="산업융합_규제샌드박스_특례현황.xlsx" download title="전수 공식 엑셀 원본 다운로드">엑셀(XLSX)</a>
+        <button type="button" class="btn" onclick="shareDashboard()">공유</button>
+        <button type="button" class="btn" onclick="window.print()">인쇄</button>
+      </div>
+    </div>
+
+    <!-- Google 스타일 가로 탭 바 -->
+    <div class="results-tabs-bar">
+      <div class="google-tabs" role="tablist">
+        <button type="button" class="g-tab active" data-filter="status" data-val="all" onclick="filterByStatus('all', this)">전체</button>
+        <button type="button" class="g-tab" data-filter="status" data-val="진행중" onclick="filterByStatus('진행중', this)">실증 진행중</button>
+        <button type="button" class="g-tab" data-filter="status" data-val="종료" onclick="filterByStatus('종료', this)">실증 종료</button>
+        <button type="button" class="g-tab" data-filter="status" data-val="승인취소" onclick="filterByStatus('승인취소', this)">승인취소</button>
+        <span class="g-tab-divider"></span>
+        <button type="button" class="g-tab active" data-filter="type" data-val="all" onclick="filterByType('all', this)">구분 전체</button>
+        <button type="button" class="g-tab" data-filter="type" data-val="실증특례" onclick="filterByType('실증특례', this)">실증특례</button>
+        <button type="button" class="g-tab" data-filter="type" data-val="임시허가" onclick="filterByType('임시허가', this)">임시허가</button>
+      </div>
+
+      <div class="results-tab-tools">
+        <button type="button" class="btn" id="btnToggleFilters" onclick="toggleFilterDrawer()" style="padding:0.35rem 0.72rem; font-size:0.78rem;">
+          연도·분야 필터 ▾
+        </button>
+        <div class="view-toggle">
+          <button type="button" id="btnViewTable" class="view-btn active" onclick="setViewMode('table')">표 보기</button>
+          <button type="button" id="btnViewCards" class="view-btn" onclick="setViewMode('cards')">카드 보기</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- =======================================================================
+       4. 검색 결과 / 대시보드 메인 본문
+       ======================================================================= -->
+  <main id="dashboardMain">
+    <!-- 요약 통계 카드 (클릭 시 즉시 필터링) -->
+    <section class="stats-grid" aria-label="규제특례 핵심 통계">
+      <div class="stat-card" onclick="resetAllFilters()" title="전체 과제 보기">
+        <span class="stat-label">수소 규제특례 전체</span>
+        <div class="stat-value" id="stat-total">0 <small>건</small></div>
+        <div class="stat-sub">산업통상부 · KIAT 통합</div>
+      </div>
+      <div class="stat-card" onclick="filterByStatus('진행중', document.querySelector('[data-filter=&quot;status&quot;][data-val=&quot;진행중&quot;]'))" title="실증 진행중 과제만 보기">
+        <span class="stat-label">실증 진행중</span>
+        <div class="stat-value" id="stat-active" style="color:var(--success);">0 <small>건</small></div>
+        <div class="stat-sub" id="stat-active-sub">연장 포함 현재 실증중</div>
+      </div>
+      <div class="stat-card" onclick="filterByStatus('종료', document.querySelector('[data-filter=&quot;status&quot;][data-val=&quot;종료&quot;]'))" title="실증 종료 과제만 보기">
+        <span class="stat-label">실증 종료</span>
+        <div class="stat-value" id="stat-ended" style="color:#475569;">0 <small>건</small></div>
+        <div class="stat-sub" id="stat-ended-sub">법령정비 완료 · 기간만료</div>
+      </div>
+      <div class="stat-card" onclick="filterByType('실증특례', document.querySelector('[data-filter=&quot;type&quot;][data-val=&quot;실증특례&quot;]'))" title="실증특례 과제만 보기">
+        <span class="stat-label">실증특례 승인</span>
+        <div class="stat-value" id="stat-spec">0 <small>건</small></div>
+        <div class="stat-sub" id="stat-spec-rate">전체의 0%</div>
+      </div>
+      <div class="stat-card" onclick="filterByType('임시허가', document.querySelector('[data-filter=&quot;type&quot;][data-val=&quot;임시허가&quot;]'))" title="임시허가 과제만 보기">
+        <span class="stat-label">임시허가 승인</span>
+        <div class="stat-value" id="stat-temp">0 <small>건</small></div>
+        <div class="stat-sub" id="stat-temp-rate">전체의 0%</div>
+      </div>
+      <div class="stat-card" onclick="filterByTag('액화수소', document.querySelector('[data-tag=&quot;액화수소&quot;]'))" title="액화수소 관련 과제만 보기">
+        <span class="stat-label">액화수소 / 충전인프라</span>
+        <div class="stat-value" id="stat-liq">0 <small>건</small></div>
+        <div class="stat-sub" id="stat-infra-sub">충전소·모빌리티 0건</div>
+      </div>
+    </section>
+
+    <!-- 연도 및 핵심분야 상세 필터 패널 -->
+    <section id="filterDrawer" class="filter-drawer">
+      <div class="chip-container">
+        <span class="chip-label">승인연도</span>
+        <div class="chip active" data-filter="year" data-val="all" onclick="filterByYear('all', this)">전체</div>
+        <div class="chip" data-filter="year" data-val="2026" onclick="filterByYear('2026', this)">2026년</div>
+        <div class="chip" data-filter="year" data-val="2025" onclick="filterByYear('2025', this)">2025년</div>
+        <div class="chip" data-filter="year" data-val="2024" onclick="filterByYear('2024', this)">2024년</div>
+        <div class="chip" data-filter="year" data-val="2023" onclick="filterByYear('2023', this)">2023년</div>
+        <div class="chip" data-filter="year" data-val="2022" onclick="filterByYear('2022', this)">2022년</div>
+        <div class="chip" data-filter="year" data-val="2021" onclick="filterByYear('2021', this)">2021년 이전</div>
+      </div>
+
+      <div class="chip-container">
+        <span class="chip-label">핵심분야</span>
+        <div class="chip chip-tag active" data-tag="all" onclick="filterByTag('all', this)">전체분야</div>
+        <div class="chip chip-tag" data-tag="액화수소" onclick="filterByTag('액화수소', this)">액화수소</div>
+        <div class="chip chip-tag" data-tag="충전" onclick="filterByTag('충전', this)">수소충전소/디스펜서</div>
+        <div class="chip chip-tag" data-tag="연료전지" onclick="filterByTag('연료전지', this)">연료전지(발전·수송)</div>
+        <div class="chip chip-tag" data-tag="선박" onclick="filterByTag('선박', this)">수소선박/해양</div>
+        <div class="chip chip-tag" data-tag="항공" onclick="filterByTag('항공', this)">수소항공/드론</div>
+        <div class="chip chip-tag" data-tag="지게차|트랙터|트럭|모빌리티|자전거" onclick="filterByTag('지게차|트랙터|트럭|모빌리티|자전거', this)">수소모빌리티</div>
+        <div class="chip chip-tag" data-tag="수전해|생산|추출|가스화" onclick="filterByTag('수전해|생산|추출|가스화', this)">수소생산/수전해</div>
+        <div class="chip chip-tag" data-tag="암모니아" onclick="filterByTag('암모니아', this)">암모니아/혼소</div>
+        <div class="chip chip-tag" data-tag="고압가스" onclick="filterByTag('고압가스', this)">고압가스안전관리법</div>
+        <div class="chip chip-tag" data-tag="수소법|수소용품" onclick="filterByTag('수소법|수소용품', this)">수소법/수소용품</div>
+      </div>
+    </section>
+
+    <!-- 검색 결과 수 및 정렬 바 -->
+    <div class="results-bar">
+      <div>
+        전체 <span id="totalCasesCount">0</span>건 중 검색결과 <b id="filteredCount">0</b>건
+        <span id="activeFilterNotice" style="margin-left:0.5rem; font-size:0.78rem; color:var(--text-muted);"></span>
+      </div>
+      <div class="results-bar-right">
+        <button type="button" id="btnResetFilters" class="btn" onclick="resetAllFilters()" style="display:none; padding:0.35rem 0.68rem; font-size:0.77rem;">필터 초기화</button>
+        <select id="sortSelect" class="select-custom" onchange="handleSort(this.value)" aria-label="정렬 기준">
+          <option value="date-desc">승인일자 최신순</option>
+          <option value="date-asc">승인일자 과거순</option>
+          <option value="no-asc">연번순 (1번부터)</option>
+          <option value="company-asc">기업명 가나다순</option>
+          <option value="title-asc">과제명순</option>
+        </select>
+        <button type="button" class="btn" onclick="goPortalHome()" style="padding:0.38rem 0.72rem; font-size:0.78rem;">포털 홈</button>
+      </div>
+    </div>
+
+    <!-- 1. 테이블 뷰 -->
+    <div id="tableView" class="table-card">
+      <div class="table-container">
+        <table>
+          <thead>
+            <tr>
+              <th class="td-no">연번</th>
+              <th style="width: 105px;">특례구분</th>
+              <th style="width: 125px;">실증상태</th>
+              <th style="width: 112px; text-align: center;">승인일자</th>
+              <th style="width: 185px;">기업(기관)명</th>
+              <th>규제특례 과제명</th>
+              <th style="width: 255px;">완화/유예 관련 규제</th>
+              <th style="width: 78px; text-align: center;">상세</th>
+            </tr>
+          </thead>
+          <tbody id="tableBody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- 2. 카드 뷰 -->
+    <div id="cardsView" class="cards-grid" style="display: none;"></div>
+
+    <!-- 빈 결과 안내 -->
+    <div id="emptyState" class="empty-state" style="display: none;">
+      <h3>일치하는 수소 규제특례 과제가 없습니다.</h3>
+      <p>검색어나 필터 조건을 변경하여 다시 조회해 주세요.</p>
+      <button type="button" class="btn btn-primary" style="margin-top:0.9rem;" onclick="resetAllFilters()">전체 조건 초기화</button>
+    </div>
+  </main>
+
+  <!-- =======================================================================
+       5. 날씨 상세 팝오버 카드 (메인/결과 화면 공용)
+       ======================================================================= -->
+  <div id="weatherPopover" class="weather-popover" role="dialog" aria-label="실시간 날씨 정보">
+    <div class="weather-pop-header">
+      <div class="weather-pop-top">
+        <select id="weatherCitySelect" class="weather-city-select" onchange="changeWeatherCity(this.value)" aria-label="지역 선택">
+          <option value="seoul">서울</option>
+          <option value="eumseong">충북 음성 (KGS 본사)</option>
+          <option value="sejong">세종</option>
+          <option value="daejeon">대전</option>
+          <option value="incheon">인천</option>
+          <option value="ulsan">울산</option>
+          <option value="busan">부산</option>
+          <option value="daegu">대구</option>
+          <option value="gwangju">광주</option>
+          <option value="jeju">제주</option>
+        </select>
+        <div class="weather-pop-actions">
+          <button type="button" class="weather-mini-btn" onclick="useCurrentGeoLocation()" title="현재 위치 날씨 확인">내 위치</button>
+          <button type="button" class="weather-mini-btn" onclick="refreshWeather(true)" title="날씨 새로고침">↻</button>
+        </div>
+      </div>
+      <div class="weather-current-row">
+        <div class="weather-current-main">
+          <div class="weather-big-icon" id="weatherPopIcon"></div>
+          <div>
+            <div class="weather-big-temp" id="weatherPopTemp">--°C</div>
+            <div class="weather-big-desc" id="weatherPopDesc">날씨 정보를 불러오는 중...</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="weather-metrics">
+      <div class="weather-metric-item">
+        <span class="weather-metric-label">체감온도</span>
+        <span class="weather-metric-val" id="weatherPopFeels">-</span>
+      </div>
+      <div class="weather-metric-item">
+        <span class="weather-metric-label">습도</span>
+        <span class="weather-metric-val" id="weatherPopHumidity">-</span>
+      </div>
+      <div class="weather-metric-item">
+        <span class="weather-metric-label">풍속</span>
+        <span class="weather-metric-val" id="weatherPopWind">-</span>
+      </div>
+    </div>
+    <div class="weather-forecast-list" id="weatherForecastList">
+      <div style="text-align:center; font-size:0.78rem; color:var(--text-muted); padding:0.4rem 0;">3일 예보 로딩 중...</div>
+    </div>
+    <div class="weather-pop-footer">
+      <span id="weatherUpdatedAt">Open-Meteo 실시간</span>
+      <a href="https://www.weather.go.kr/w/index.do" target="_blank" rel="noopener noreferrer">기상청 날씨누리 ↗</a>
+    </div>
+  </div>
+
+  <!-- =======================================================================
+       6. 주간 자동 최신화 현황 및 변동내역 모달 (요구사항 1, 2, 3)
+       ======================================================================= -->
+  <div id="syncStatusModal" class="modal-backdrop" onclick="closeBackdrop(event, 'syncStatusModal')">
+    <div class="modal-content" style="max-width: 720px;">
+      <div class="modal-header">
+        <div>
+          <div style="display:flex; align-items:center; gap:0.45rem; flex-wrap:wrap;">
+            <span id="modalSyncBadge" class="badge badge-active">정상 동기화</span>
+            <span style="font-size:0.78rem; color:#bfdbfe; font-weight:600;">웹저장소 클라우드 자동화 (로컬 PC 꺼짐 무관)</span>
+          </div>
+          <h2>주간 규제특례 자동 최신화 현황</h2>
+        </div>
+        <button type="button" class="modal-close" onclick="closeModalById('syncStatusModal')">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="detail-grid" style="grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));">
+          <div>
+            <div class="detail-item-title">정기 업데이트 주기</div>
+            <div class="detail-item-val" style="color:var(--kgs-blue);">매주 월요일 오전 09:00 (KST)</div>
+          </div>
+          <div>
+            <div class="detail-item-title">최종 업데이트 시각</div>
+            <div class="detail-item-val" id="modalLastSyncAt">-</div>
+          </div>
+          <div>
+            <div class="detail-item-title">다음 자동 업데이트 예정</div>
+            <div class="detail-item-val" id="modalNextSyncAt">-</div>
+          </div>
+        </div>
+
+        <div>
+          <div class="section-title">■ 자동 점검 항목 (특례 추가 여부 · 실증 진행 여부)</div>
+          <div class="sync-kpi-row">
+            <div class="sync-kpi-box">
+              <div class="k-label">전체 수소 규제특례</div>
+              <div class="k-val" id="syncKpiTotal">0건</div>
+              <div class="k-sub" id="syncKpiBreakdown">진행중 0 · 종료 0</div>
+            </div>
+            <div class="sync-kpi-box">
+              <div class="k-label">최근 신규 특례 추가</div>
+              <div class="k-val" id="syncKpiAdded" style="color:var(--kgs-blue);">+0건</div>
+              <div class="k-sub">KIAT · 산업통상부 공고 점검</div>
+            </div>
+            <div class="sync-kpi-box">
+              <div class="k-label">실증 진행상태 변동</div>
+              <div class="k-val" id="syncKpiStatusChanged" style="color:var(--success);">0건</div>
+              <div class="k-sub">진행중 ↔ 연장·종료·취소 점검</div>
+            </div>
+          </div>
+        </div>
+
+        <div id="syncChangesSection">
+          <div class="section-title" id="syncChangesTitle">■ 최근 확인된 변동 내역</div>
+          <div id="syncChangesList" class="change-list"></div>
+        </div>
+
+        <div>
+          <div class="section-title">■ 공식 출처별 수집 상태</div>
+          <div id="sourceStatusList" class="source-status-list"></div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" id="btnSync" class="btn btn-primary btn-sync" onclick="handleManualSync()">
+          <span id="syncIcon">↻</span> <span id="syncText">즉시 최신화 실행</span>
+        </button>
+        <div style="display:flex; gap:0.45rem;">
+          <a class="btn" href="https://www.motir.go.kr/kor/article/ATCLc01b2801b?searchCondition=1&searchKeyword=%EA%B7%9C%EC%A0%9C%EC%83%8C%EB%93%9C%EB%B0%95%EC%8A%A4" target="_blank" rel="noopener noreferrer">산업통상부 공고 ↗</a>
+          <a class="btn" href="https://sandbox.kiat.or.kr/front/pstmng/selectCtlExeLibPage.do" target="_blank" rel="noopener noreferrer">KIAT 포털 ↗</a>
+          <button type="button" class="btn btn-navy" onclick="closeModalById('syncStatusModal')">닫기</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =======================================================================
+       7. 과제 상세 정보 모달
+       ======================================================================= -->
+  <div id="detailModal" class="modal-backdrop" onclick="closeBackdrop(event, 'detailModal')">
+    <div class="modal-content">
+      <div class="modal-header">
+        <div>
+          <div style="display: flex; gap: 0.45rem; align-items: center; margin-bottom: 0.3rem; flex-wrap: wrap;">
+            <span id="modalNo" class="badge" style="background: rgba(255,255,255,0.18); color: #ffffff;">No. 1</span>
+            <span id="modalTypeBadge" class="badge badge-spec">실증특례</span>
+            <span id="modalStatusBadge" class="badge badge-active">실증 진행중</span>
+            <span id="modalCertBadge" class="badge" style="background: rgba(255,255,255,0.16); color: #e0f2fe; border: 1px solid rgba(255,255,255,0.3); display: none;">제889호</span>
+            <span id="modalNoticeBadge" class="badge" style="background: rgba(255,255,255,0.16); color: #d1fae5; border: 1px solid rgba(255,255,255,0.3); display: none;">산업통상부 공고</span>
+            <span id="modalDate" style="font-size: 0.82rem; color: #cbd5e1;">2026-05-26</span>
+          </div>
+          <h2 id="modalTitle">과제명</h2>
+        </div>
+        <button type="button" class="modal-close" onclick="closeModal()" title="닫기 (ESC)">✕</button>
+      </div>
+
+      <div class="modal-body">
+        <div class="detail-grid">
+          <div>
+            <div class="detail-item-title">신청 기업 / 주관 기관</div>
+            <div id="modalCompany" class="detail-item-val">-</div>
+          </div>
+          <div>
+            <div class="detail-item-title">승인 심의 의결일</div>
+            <div id="modalApprovedDate" class="detail-item-val">-</div>
+          </div>
+          <div>
+            <div class="detail-item-title">실증 진행 / 종료 상태</div>
+            <div id="modalStatusText" class="detail-item-val">-</div>
+          </div>
+          <div>
+            <div class="detail-item-title">확인서 번호 / 산업부 공고</div>
+            <div id="modalCertInfo" class="detail-item-val">-</div>
+          </div>
+          <div>
+            <div class="detail-item-title">데이터 출처</div>
+            <div id="modalDataSource" class="detail-item-val">-</div>
+          </div>
+          <div>
+            <div class="detail-item-title">유효기간 / 실증기간</div>
+            <div id="modalValidityPeriod" class="detail-item-val" style="font-size: 0.85rem; color: var(--kgs-blue);">-</div>
+          </div>
+        </div>
+
+        <div id="modalAreaSection" style="display: none;">
+          <div class="section-title">■ 실증 구역</div>
+          <div id="modalArea" class="detail-box" style="background: #f8fafc; border-left: 3px solid var(--kgs-navy);">-</div>
+        </div>
+
+        <div>
+          <div class="section-title">■ 주요 실증 / 사업 내용</div>
+          <div id="modalSummary" class="detail-box">내용 없음</div>
+        </div>
+
+        <div>
+          <div class="section-title">■ 완화 및 적용유예 관련 규제·법령</div>
+          <div id="modalRegulation" class="detail-box regulation">규제 내용 없음</div>
+        </div>
+
+        <div>
+          <div class="section-title">■ 승인 부가조건 (안전관리기준·KGS 검사·안전위원회 등)</div>
+          <div id="modalConditions" class="detail-box conditions">조건 없음</div>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <button type="button" class="btn" onclick="copyModalContent()">과제 내용 복사</button>
+        <div style="display: flex; gap: 0.45rem; flex-wrap: wrap;">
+          <a id="modalMotirLink" href="https://www.motir.go.kr/kor/article/ATCLc01b2801b" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="display: none;">산업통상부 공고문 원문</a>
+          <a id="modalSourceLink" href="https://sandbox.kiat.or.kr/front/pstmng/selectCtlExeLibPage.do" target="_blank" rel="noopener noreferrer" class="btn btn-navy">KIAT 규제샌드박스 포털</a>
+          <button type="button" class="btn" onclick="closeModal()">닫기</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =======================================================================
+       8. 수동 최신화 안내 모달 (정적 웹호스팅 / 단독 파일 안내)
+       ======================================================================= -->
+  <div id="syncGuideModal" class="modal-backdrop" onclick="closeBackdrop(event, 'syncGuideModal')">
+    <div class="modal-content" style="max-width: 620px;">
+      <div class="modal-header">
+        <div>
+          <div style="font-size: 0.78rem; color: #bfdbfe; font-weight: 600;">클라우드 웹저장소 자동 최신화 안내</div>
+          <h2>규제특례 데이터 최신화 실행 안내</h2>
+        </div>
+        <button type="button" class="modal-close" onclick="closeModalById('syncGuideModal')">✕</button>
+      </div>
+      <div class="modal-body">
+        <p style="color: var(--text-secondary); font-size: 0.89rem; line-height: 1.6;">
+          본 웹사이트는 <b>GitHub Actions 웹저장소 자동화</b>와 연동되어 있어, 로컬 PC 전원이 꺼져 있어도 <b>매주 월요일 오전 09:00(KST)</b>마다 신규 특례 추가 여부와 실증 진행 여부를 자동으로 점검하여 최신화합니다.
+        </p>
+
+        <div style="background: #f8fafc; border: 1px solid var(--border-light); border-left: 3px solid var(--kgs-blue); border-radius: 10px; padding: 0.9rem 1.05rem;">
+          <div style="font-weight: 700; color: var(--kgs-navy); font-size: 0.9rem; margin-bottom: 0.3rem;">1. 웹저장소에서 즉시 수동 최신화 (PC 꺼짐 무관)</div>
+          <p style="color: var(--text-secondary); font-size: 0.83rem; line-height: 1.55;">
+            GitHub 저장소의 <b>Actions → Weekly Hydrogen Sandbox Auto-Sync → Run workflow</b> 버튼을 누르면 클라우드에서 즉시 수집·업데이트가 반영됩니다.
+          </p>
+        </div>
+
+        <div style="background: #f8fafc; border: 1px solid var(--border-light); border-left: 3px solid var(--kgs-navy); border-radius: 10px; padding: 0.9rem 1.05rem;">
+          <div style="font-weight: 700; color: var(--kgs-navy); font-size: 0.9rem; margin-bottom: 0.3rem;">2. 로컬 PC 수동 최신화 (Windows / macOS)</div>
+          <p style="color: var(--text-secondary); font-size: 0.83rem; line-height: 1.55;">
+            • <b>Windows</b>: 폴더 내 <b>[수동_규제특례_최신화.bat]</b> 또는 <code>npm run sync:weekly</code> 실행<br>
+            • <b>macOS</b>: <b>[macOS_수동_규제특례_최신화.command]</b> 또는 터미널에서 <code>npm run sync:weekly</code> 실행
+          </p>
+        </div>
+      </div>
+      <div class="modal-footer" style="justify-content: flex-end;">
+        <button type="button" class="btn btn-navy" style="padding: 0.5rem 1.35rem;" onclick="closeModalById('syncGuideModal')">확인</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 푸터 -->
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-links">
+        <span>데이터 출처 :</span>
+        <a href="https://www.motir.go.kr/kor/article/ATCLc01b2801b?searchCondition=1&searchKeyword=%EA%B7%9C%EC%A0%9C%EC%83%8C%EB%93%9C%EB%B0%95%EC%8A%A4" target="_blank" rel="noopener noreferrer">산업통상부 고시·공고</a>
+        <span>·</span>
+        <a href="https://sandbox.kiat.or.kr/front/board/boardContentsListPage.do?board_id=5" target="_blank" rel="noopener noreferrer">한국산업기술진흥원(KIAT) 공고</a>
+        <span>·</span>
+        <a href="https://sandbox.kiat.or.kr/front/pstmng/selectCtlExeLibPage.do" target="_blank" rel="noopener noreferrer">KIAT 특례부여현황</a>
+        <span>·</span>
+        <a href="https://sandbox.kiat.or.kr/front/pstmng/selectCtlEndLawPage.do" target="_blank" rel="noopener noreferrer">KIAT 법령정비·실증종료</a>
+      </div>
+      <div class="footer-meta">
+        <span>매주 월요일 09:00 자동 업데이트</span>
+        <span>|</span>
+        <span>관리부서 : 수소신산업안전부</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- 데이터 스크립트 로드 (동일 디렉터리 내 data.js - 단독 실행 파일 변환 호환) -->
+  <script src="data.js"></script>
+
+  <script>
+    // =========================================================================
+    // 전역 상태 관리
+    // =========================================================================
+    let allCases = [];
+    let dbMeta = window.HYDROGEN_META || null;
+    let filteredCases = [];
+    let currentFilterStatus = 'all';
+    let currentFilterType = 'all';
+    let currentFilterYear = 'all';
+    let currentFilterTag = 'all';
+    let currentSearch = '';
+    let currentSort = 'date-desc';
+    let currentView = 'table';
+    let activeModalCase = null;
+    let isLocalApiAvailable = false;
+
+    // 날짜/시각 포맷 헬퍼 (한국 표준시 KST 변환 표시)
+    function formatSyncTimeKst(isoStr) {
+      if (!isoStr) return '-';
+      const d = new Date(isoStr);
+      if (isNaN(d.getTime())) {
+        return String(isoStr).replace('T', ' ').slice(0, 16);
+      }
+      const pad = n => String(n).padStart(2, '0');
+      const kst = new Date(d.getTime() + 9 * 60 * 60 * 1000);
+      return `${kst.getUTCFullYear()}-${pad(kst.getUTCMonth() + 1)}-${pad(kst.getUTCDate())} ${pad(kst.getUTCHours())}:${pad(kst.getUTCMinutes())}`;
+    }
+
+    function computeNextMonday9amKst() {
+      const kstOffsetMs = 9 * 60 * 60 * 1000;
+      const now = new Date();
+      const kstNow = new Date(now.getTime() + kstOffsetMs);
+      const dayOfWeek = kstNow.getUTCDay();
+      const kstHour = kstNow.getUTCHours();
+      let daysToAdd = (1 - dayOfWeek + 7) % 7;
+      if (daysToAdd === 0 && kstHour >= 9) daysToAdd = 7;
+      const nextKstMs = Date.UTC(
+        kstNow.getUTCFullYear(),
+        kstNow.getUTCMonth(),
+        kstNow.getUTCDate() + daysToAdd,
+        9, 0, 0, 0
+      );
+      return new Date(nextKstMs - kstOffsetMs).toISOString();
+    }
+
+    // =========================================================================
+    // 초기화 및 다중 환경 데이터 로드 (로컬 서버 API -> 클라우드 정적 JSON -> 인라인 JS)
+    // =========================================================================
+    window.addEventListener('DOMContentLoaded', () => {
+      initWeatherWidget();
+      loadDashboardData();
+
+      // URL 쿼리(?q=... 또는 ?view=all)로 진입 시 즉시 결과 화면 열기
+      const params = new URLSearchParams(window.location.search);
+      const initialQ = params.get('q');
+      const initialView = params.get('view');
+      if (initialQ) {
+        currentSearch = initialQ;
+        document.getElementById('heroSearchInput').value = initialQ;
+        document.getElementById('searchInput').value = initialQ;
+        openResultsView();
+      } else if (initialView === 'all') {
+        openResultsView();
+      }
+    });
+
+    async function loadDashboardData() {
+      const ts = Date.now();
+      if (window.location.protocol.startsWith('http')) {
+        // 1순위: 로컬 Node 서버 API (/api/cases, /api/meta)
+        try {
+          const [casesRes, metaRes] = await Promise.all([
+            fetch(`/api/cases?_t=${ts}`, { cache: 'no-store' }),
+            fetch(`/api/meta?_t=${ts}`, { cache: 'no-store' }).catch(() => null)
+          ]);
+          if (casesRes.ok) {
+            const casesData = await casesRes.json();
+            if (Array.isArray(casesData) && casesData.length > 0) {
+              isLocalApiAvailable = true;
+              allCases = casesData;
+              if (metaRes && metaRes.ok) {
+                const metaResp = await metaRes.json().catch(() => null);
+                if (metaResp && metaResp.meta) dbMeta = metaResp.meta;
+              }
+              initDashboard();
+              return;
+            }
+          }
+        } catch (e) {}
+
+        // 2순위: 웹저장소 정적 호스팅(Vercel / GitHub Pages / Netlify) 최신 JSON 직접 조회 (캐시 무효화)
+        try {
+          const [jsonRes, metaJsonRes] = await Promise.all([
+            fetch(`./data.json?_t=${ts}`, { cache: 'no-store' }),
+            fetch(`./meta.json?_t=${ts}`, { cache: 'no-store' }).catch(() => null)
+          ]);
+          if (jsonRes.ok) {
+            const casesData = await jsonRes.json();
+            if (Array.isArray(casesData) && casesData.length > 0) {
+              allCases = casesData;
+              if (metaJsonRes && metaJsonRes.ok) {
+                const metaData = await metaJsonRes.json().catch(() => null);
+                if (metaData) dbMeta = metaData;
+              }
+              initDashboard();
+              return;
+            }
+          }
+        } catch (e) {}
+      }
+
+      // 3순위: data.js / 단독 실행 HTML 인라인 전역 데이터 폴백
+      loadFromGlobalOrFallback();
+    }
+
+    function loadFromGlobalOrFallback() {
+      if (window.HYDROGEN_META) dbMeta = window.HYDROGEN_META;
+      if (window.HYDROGEN_CASES && Array.isArray(window.HYDROGEN_CASES)) {
+        allCases = window.HYDROGEN_CASES;
+        initDashboard();
+      } else {
+        Promise.all([
+          fetch('../sandbox_cases.json').then(r => r.json()),
+          fetch('../sandbox_db_meta.json').then(r => (r.ok ? r.json() : null)).catch(() => null)
+        ])
+          .then(([data, meta]) => {
+            allCases = data;
+            if (meta) dbMeta = meta;
+            initDashboard();
+          })
+          .catch(err => {
+            console.error('데이터 로드 실패:', err);
+            const tbody = document.getElementById('tableBody');
+            if (tbody) {
+              tbody.innerHTML = `
+                <tr><td colspan="8" style="text-align:center; padding: 2rem; color: #b91c1c;">
+                  데이터 파일을 불러올 수 없습니다. <code>data.json</code> 또는 <code>data.js</code> 위치를 확인해 주세요.
+                </td></tr>
+              `;
+            }
+          });
+      }
+    }
+
+    function initDashboard() {
+      renderSyncSummaryUI();
+      calculateStats();
+      applyFilters();
+    }
+
+    // =========================================================================
+    // 포털 홈 <-> 검색 결과 화면 전환 (Google 검색 UX)
+    // =========================================================================
+    function openResultsView() {
+      document.body.classList.remove('portal-home');
+      document.body.classList.add('portal-results');
+      closeHeroSuggestions();
+      syncSearchInputs(currentSearch);
+      applyFilters();
+      window.scrollTo({ top: 0, behavior: 'instant' });
+    }
+
+    function goPortalHome() {
+      document.body.classList.remove('portal-results');
+      document.body.classList.add('portal-home');
+      syncSearchInputs(currentSearch);
+      window.scrollTo({ top: 0, behavior: 'instant' });
+      const heroInput = document.getElementById('heroSearchInput');
+      if (heroInput) heroInput.focus();
+    }
+
+    function submitHeroSearch(e) {
+      if (e) e.preventDefault();
+      const val = document.getElementById('heroSearchInput').value || '';
+      currentSearch = val;
+      openResultsView();
+    }
+
+    function openAllCasesView() {
+      resetAllFilters(false);
+      openResultsView();
+    }
+
+    function openWithQuickFilter(kind, value) {
+      resetAllFilters(false);
+      if (kind === 'status') {
+        currentFilterStatus = value;
+        setActiveTab('[data-filter="status"]', value);
+      } else if (kind === 'type') {
+        currentFilterType = value;
+        setActiveTab('[data-filter="type"]', value);
+      } else if (kind === 'tag') {
+        currentFilterTag = value;
+        setActiveChip('[data-tag]', value);
+      }
+      openResultsView();
+    }
+
+    function setActiveTab(selector, val) {
+      document.querySelectorAll(selector).forEach(el => {
+        el.classList.toggle('active', el.getAttribute('data-val') === val);
+      });
+    }
+
+    function setActiveChip(selector, val) {
+      document.querySelectorAll(selector).forEach(el => {
+        el.classList.toggle('active', (el.getAttribute('data-tag') || el.getAttribute('data-val')) === val);
+      });
+    }
+
+    function syncSearchInputs(val) {
+      const heroInput = document.getElementById('heroSearchInput');
+      const resInput = document.getElementById('searchInput');
+      if (heroInput && heroInput.value !== val) heroInput.value = val;
+      if (resInput && resInput.value !== val) resInput.value = val;
+      const heroClear = document.getElementById('heroClearBtn');
+      const resClear = document.getElementById('searchClear');
+      if (heroClear) heroClear.style.display = val ? 'inline-flex' : 'none';
+      if (resClear) resClear.style.display = val ? 'inline-flex' : 'none';
+    }
+
+    // 메인 검색창 실시간 자동완성 제안
+    function handleHeroTyping(val) {
+      currentSearch = val;
+      syncSearchInputs(val);
+      renderHeroSuggestions(val);
+    }
+
+    function handleHeroFocus() {
+      const val = document.getElementById('heroSearchInput').value || '';
+      if (val.trim()) renderHeroSuggestions(val);
+    }
+
+    function renderHeroSuggestions(query) {
+      const box = document.getElementById('heroSuggestBox');
+      if (!box) return;
+      const q = (query || '').trim().toLowerCase();
+      if (!q || allCases.length === 0) {
+        box.classList.remove('open');
+        return;
+      }
+
+      const matches = allCases.filter(item => {
+        const combined = `${item.no} ${item.certNo || ''} ${item.noticeNo || ''} ${item.area || ''} ${item.status || ''} ${item.statusDetail || ''} ${item.title} ${item.company} ${item.summary} ${item.regulation} ${item.conditions} ${item.approvedDate} ${item.type}`.toLowerCase();
+        return combined.includes(q);
+      });
+
+      if (matches.length === 0) {
+        box.innerHTML = `<div class="suggest-item" style="cursor:default; color:var(--text-muted);">"<b>${escapeHtml(query)}</b>"에 일치하는 규제특례 과제가 없습니다.</div>`;
+        box.classList.add('open');
+        return;
+      }
+
+      const topItems = matches.slice(0, 6);
+      const rowsHtml = topItems.map(item => `
+        <div class="suggest-item" onclick="openModal(${item.no}); closeHeroSuggestions();">
+          <div class="suggest-item-main">
+            <div class="suggest-title">${escapeHtml(item.title)}</div>
+            <div class="suggest-meta">${escapeHtml(item.company)} · ${escapeHtml(item.approvedDate || '-')} ${item.certNo ? '· ' + escapeHtml(item.certNo) : ''}</div>
+          </div>
+          ${getStatusBadgeHtml(item, true)}
+        </div>
+      `).join('');
+
+      box.innerHTML = rowsHtml + `
+        <div class="suggest-footer" onclick="submitHeroSearch()">
+          "${escapeHtml(query)}" 전체 검색결과 ${matches.length}건 모두 보기 →
+        </div>
+      `;
+      box.classList.add('open');
+    }
+
+    function closeHeroSuggestions() {
+      const box = document.getElementById('heroSuggestBox');
+      if (box) box.classList.remove('open');
+    }
+
+    function toggleFilterDrawer() {
+      const drawer = document.getElementById('filterDrawer');
+      const btn = document.getElementById('btnToggleFilters');
+      if (!drawer) return;
+      const collapsed = drawer.classList.toggle('collapsed');
+      if (btn) btn.textContent = collapsed ? '연도·분야 필터 ▸' : '연도·분야 필터 ▾';
+    }
+
+    // =========================================================================
+    // 주간 자동 최신화 상태 UI 렌더링 (특례 추가 여부 · 실증 진행 여부 반영)
+    // =========================================================================
+    function renderSyncSummaryUI() {
+      const meta = dbMeta || {};
+      const runStatus = meta.lastRunStatus || 'SUCCESS';
+      const syncTimeText = formatSyncTimeKst(meta.lastSyncedAt);
+      const nextScheduledIso = (meta.schedule && meta.schedule.nextScheduledAt) || computeNextMonday9amKst();
+      const nextTimeText = formatSyncTimeKst(nextScheduledIso);
+
+      const counts = meta.counts || {};
+      const updateSummary = meta.lastUpdateSummary || {};
+      const changedSummary = meta.lastChangedSummary || updateSummary;
+      const addedCount = updateSummary.addedCount !== undefined ? updateSummary.addedCount : (counts.addedCount || 0);
+      const statusChangedCount = updateSummary.statusChangedCount !== undefined ? updateSummary.statusChangedCount : (counts.statusChangedCount || 0);
+
+      // 상단 상태 점 색상
+      ['homeSyncDot', 'resultsSyncDot'].forEach(id => {
+        const dot = document.getElementById(id);
+        if (!dot) return;
+        dot.classList.remove('warn', 'fail');
+        if (runStatus === 'PARTIAL_FAILURE') dot.classList.add('warn');
+        else if (runStatus === 'FAILED') dot.classList.add('fail');
+      });
+
+      // 메인 하단 요약 바
+      const heroSyncText = document.getElementById('heroLastSyncText');
+      if (heroSyncText) heroSyncText.textContent = `최종 ${syncTimeText}`;
+      const heroAdded = document.getElementById('heroAddedChip');
+      if (heroAdded) heroAdded.textContent = `특례 추가 +${addedCount}건`;
+      const heroChanged = document.getElementById('heroStatusChangedChip');
+      if (heroChanged) heroChanged.textContent = `실증상태 변동 ${statusChangedCount}건`;
+
+      // 모달 상세 채우기
+      const modalBadge = document.getElementById('modalSyncBadge');
+      if (modalBadge) {
+        if (runStatus === 'PARTIAL_FAILURE') {
+          modalBadge.className = 'badge badge-temp';
+          modalBadge.textContent = '일부 출처 점검 필요';
+        } else if (runStatus === 'FAILED') {
+          modalBadge.className = 'badge badge-ended-law';
+          modalBadge.textContent = '동기화 지연';
+        } else {
+          modalBadge.className = 'badge badge-active';
+          modalBadge.textContent = '정상 동기화';
+        }
+      }
+
+      const elLast = document.getElementById('modalLastSyncAt');
+      if (elLast) elLast.textContent = `${syncTimeText} (KST)`;
+      const elNext = document.getElementById('modalNextSyncAt');
+      if (elNext) elNext.textContent = `${nextTimeText} (KST)`;
+
+      const total = allCases.length;
+      const ended = allCases.filter(c => c.status === '종료').length;
+      const revoked = allCases.filter(c => c.status === '승인취소' || c.isRevoked).length;
+      const active = total - ended - revoked;
+
+      const kpiTotal = document.getElementById('syncKpiTotal');
+      if (kpiTotal) kpiTotal.textContent = `${total}건`;
+      const kpiBreak = document.getElementById('syncKpiBreakdown');
+      if (kpiBreak) kpiBreak.textContent = `진행중 ${active}건 · 종료 ${ended}건${revoked > 0 ? ' · 취소 ' + revoked + '건' : ''}`;
+      const kpiAdded = document.getElementById('syncKpiAdded');
+      if (kpiAdded) kpiAdded.textContent = `+${addedCount}건`;
+      const kpiChanged = document.getElementById('syncKpiStatusChanged');
+      if (kpiChanged) kpiChanged.textContent = `${statusChangedCount}건`;
+
+      // 변동 내역 리스트 (신규 추가 + 실증 진행상태 변동)
+      const changesList = document.getElementById('syncChangesList');
+      const changesTitle = document.getElementById('syncChangesTitle');
+      if (changesList) {
+        const addedItems = (changedSummary && Array.isArray(changedSummary.addedItems)) ? changedSummary.addedItems : [];
+        const statusItems = (changedSummary && Array.isArray(changedSummary.statusChangedItems)) ? changedSummary.statusChangedItems : [];
+        const itemsHtml = [];
+
+        addedItems.forEach(it => {
+          itemsHtml.push(`
+            <div class="change-item">
+              <div>
+                <span class="badge badge-spec" style="margin-right:0.35rem;">특례 추가</span>
+                <b>${escapeHtml(it.title)}</b>
+                <span style="color:var(--text-muted); font-size:0.76rem;"> (${escapeHtml(it.company || '-')}, 승인일 ${escapeHtml(it.approvedDate || '-')})</span>
+              </div>
+              <span class="badge badge-active">${escapeHtml(it.statusDetail || it.status || '실증 진행중')}</span>
+            </div>
+          `);
+        });
+
+        statusItems.forEach(sc => {
+          itemsHtml.push(`
+            <div class="change-item">
+              <div>
+                <span class="badge badge-temp" style="margin-right:0.35rem;">실증상태 변동</span>
+                <b>${escapeHtml(sc.title)}</b>
+                <span style="color:var(--text-muted); font-size:0.76rem;"> (${escapeHtml(sc.company || '-')})</span>
+              </div>
+              <span style="font-size:0.76rem; font-weight:700; color:var(--kgs-navy);">
+                ${escapeHtml(sc.prevStatusDetail || sc.prevStatus)} → ${escapeHtml(sc.statusDetail || sc.status)}
+              </span>
+            </div>
+          `);
+        });
+
+        if (itemsHtml.length > 0) {
+          if (changesTitle) {
+            const refTime = changedSummary.checkedAt ? ` (${formatSyncTimeKst(changedSummary.checkedAt)} 반영)` : '';
+            changesTitle.textContent = `■ 최근 확인된 변동 내역${refTime}`;
+          }
+          changesList.innerHTML = itemsHtml.join('');
+        } else {
+          if (changesTitle) changesTitle.textContent = '■ 최근 점검 변동 내역';
+          changesList.innerHTML = `
+            <div class="change-item" style="justify-content:center; color:var(--text-muted);">
+              최근 점검 시 신규 특례 추가 및 실증 진행상태 변동 사항이 없습니다. (총 ${total}건 최신 유지 중)
+            </div>
+          `;
+        }
+      }
+
+      // 공식 출처 상태 리스트
+      const sourceList = document.getElementById('sourceStatusList');
+      if (sourceList) {
+        const sources = meta.sourceStatuses || {
+          motirNotices: { name: '산업통상부 고시·공고 게시판 (HWP/HWPX)', status: 'SUCCESS', lastSuccessAt: meta.lastSyncedAt || null },
+          kiatPortal: { name: '한국산업기술진흥원(KIAT) 규제샌드박스 포털', status: 'SUCCESS', lastSuccessAt: meta.lastSyncedAt || null },
+          kiatEndLaw: { name: 'KIAT 규제법령정비(실증종료) 현황', status: 'SUCCESS', lastSuccessAt: meta.lastSyncedAt || null }
+        };
+        sourceList.innerHTML = Object.values(sources).map(src => {
+          const isOk = src.status === 'SUCCESS';
+          const isPartial = src.status === 'PARTIAL_FAILURE';
+          const badge = isOk
+            ? '<span class="badge badge-active">정상</span>'
+            : isPartial
+            ? '<span class="badge badge-temp">점검필요</span>'
+            : '<span class="badge badge-ended-law">지연</span>';
+          return `
+            <div class="source-status-row ${isOk ? '' : 'src-fail'}">
+              <div style="display:flex; align-items:center; gap:0.45rem;">
+                ${badge}
+                <strong style="color:var(--text);">${escapeHtml(src.name)}</strong>
+              </div>
+              <div style="color:var(--text-muted); font-size:0.75rem;">
+                최종 확인: ${formatSyncTimeKst(src.lastSuccessAt)}
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+    }
+
+    function openSyncStatusModal() {
+      renderSyncSummaryUI();
+      const modal = document.getElementById('syncStatusModal');
+      if (modal) {
+        modal.style.display = 'flex';
+        document.body.style.overflow = 'hidden';
+      }
+    }
+
+    // =========================================================================
+    // 통계 계산 (포털 메인 퀵타일 + 결과 화면 KPI 카드 동시 업데이트)
+    // =========================================================================
+    function calculateStats() {
+      const total = allCases.length;
+      const spec = allCases.filter(c => (c.type || '').includes('실증')).length;
+      const temp = allCases.filter(c => (c.type || '').includes('임시')).length;
+      const ended = allCases.filter(c => c.status === '종료').length;
+      const revoked = allCases.filter(c => c.status === '승인취소' || c.isRevoked).length;
+      const active = total - ended - revoked;
+
+      const liq = allCases.filter(c => {
+        const text = ((c.title || '') + (c.summary || '') + (c.regulation || '')).toLowerCase();
+        return text.includes('액화수소') || text.includes('액체수소');
+      }).length;
+
+      const infra = allCases.filter(c => {
+        const text = ((c.title || '') + (c.summary || '') + (c.regulation || '')).toLowerCase();
+        return /충전|모빌리티|선박|항공|드론|지게차|트랙터|트램|자동차/.test(text);
+      }).length;
+
+      // 메인 화면 카운트
+      const setTxt = (id, txt) => { const el = document.getElementById(id); if (el) el.textContent = txt; };
+      setTxt('heroTotalBtnCount', total);
+      setTxt('sc-active-cnt', `${active}건`);
+      setTxt('sc-ended-cnt', `${ended}건`);
+      setTxt('sc-spec-cnt', `${spec}건`);
+      setTxt('sc-temp-cnt', `${temp}건`);
+      setTxt('sc-liq-cnt', `${liq}건`);
+      setTxt('sc-infra-cnt', `${infra}건`);
+
+      // 결과 화면 KPI 카드
+      document.getElementById('stat-total').innerHTML = `${total} <small>건</small>`;
+      document.getElementById('stat-active').innerHTML = `${active} <small>건</small>`;
+      document.getElementById('stat-ended').innerHTML = `${ended} <small>건</small>`;
+      document.getElementById('stat-spec').innerHTML = `${spec} <small>건</small>`;
+      document.getElementById('stat-temp').innerHTML = `${temp} <small>건</small>`;
+      document.getElementById('stat-liq').innerHTML = `${liq} <small>건</small>`;
+
+      setTxt('stat-active-sub', revoked > 0 ? `연장 포함 · 승인취소 ${revoked}건` : `전체의 ${Math.round((active / (total || 1)) * 100)}% 진행중`);
+      setTxt('stat-spec-rate', `전체의 ${Math.round((spec / (total || 1)) * 100)}%`);
+      setTxt('stat-temp-rate', `전체의 ${Math.round((temp / (total || 1)) * 100)}%`);
+      setTxt('stat-infra-sub', `충전소·모빌리티 ${infra}건`);
+      setTxt('totalCasesCount', total);
+    }
+
+    // =========================================================================
+    // 필터, 정렬, 렌더링
+    // =========================================================================
+    function applyFilters() {
+      filteredCases = allCases.filter(item => {
+        if (currentFilterType !== 'all') {
+          if (!(item.type || '').includes(currentFilterType)) return false;
+        }
+        if (currentFilterStatus !== 'all') {
+          const itemStatus = item.status || '진행중';
+          if (itemStatus !== currentFilterStatus) return false;
+        }
+        if (currentFilterYear !== 'all') {
+          const itemYear = (item.approvedDate || '').slice(0, 4);
+          if (currentFilterYear === '2021') {
+            if (parseInt(itemYear, 10) > 2021) return false;
+          } else {
+            if (itemYear !== currentFilterYear) return false;
+          }
+        }
+        if (currentFilterTag !== 'all') {
+          const combined = `${item.title} ${item.summary} ${item.regulation} ${item.conditions} ${item.company}`.toLowerCase();
+          const patterns = currentFilterTag.toLowerCase().split('|');
+          if (!patterns.some(pat => combined.includes(pat))) return false;
+        }
+        if (currentSearch.trim()) {
+          const q = currentSearch.toLowerCase().trim();
+          const combined = `${item.no} ${item.certNo || ''} ${item.noticeNo || ''} ${item.area || ''} ${item.status || ''} ${item.statusDetail || ''} ${item.validityPeriod || ''} ${item.title} ${item.company} ${item.summary} ${item.regulation} ${item.conditions} ${item.approvedDate} ${item.type}`.toLowerCase();
+          if (!combined.includes(q)) return false;
+        }
+        return true;
+      });
+
+      const hasFilter = currentFilterStatus !== 'all' || currentFilterType !== 'all' || currentFilterYear !== 'all' || currentFilterTag !== 'all' || currentSearch.trim() !== '';
+      const resetBtn = document.getElementById('btnResetFilters');
+      if (resetBtn) resetBtn.style.display = hasFilter ? 'inline-flex' : 'none';
+
+      const activeParts = [];
+      if (currentFilterStatus !== 'all') activeParts.push(`상태: ${currentFilterStatus}`);
+      if (currentFilterType !== 'all') activeParts.push(`구분: ${currentFilterType}`);
+      if (currentFilterYear !== 'all') activeParts.push(`연도: ${currentFilterYear === '2021' ? '2021년 이전' : currentFilterYear + '년'}`);
+      if (currentFilterTag !== 'all') activeParts.push(`분야: ${currentFilterTag.split('|')[0]}`);
+      if (currentSearch.trim()) activeParts.push(`검색어: "${currentSearch.trim()}"`);
+      const noticeEl = document.getElementById('activeFilterNotice');
+      if (noticeEl) noticeEl.textContent = activeParts.length > 0 ? `(${activeParts.join(' · ')})` : '';
+
+      sortCases();
+      renderCases();
+    }
+
+    function resetAllFilters(shouldApply = true) {
+      currentFilterStatus = 'all';
+      currentFilterType = 'all';
+      currentFilterYear = 'all';
+      currentFilterTag = 'all';
+      currentSearch = '';
+      syncSearchInputs('');
+      setActiveTab('[data-filter="status"]', 'all');
+      setActiveTab('[data-filter="type"]', 'all');
+      setActiveChip('[data-filter="year"]', 'all');
+      setActiveChip('[data-tag]', 'all');
+      if (shouldApply) applyFilters();
+    }
+
+    function sortCases() {
+      filteredCases.sort((a, b) => {
+        if (currentSort === 'date-desc') return (b.approvedDate || '').localeCompare(a.approvedDate || '') || (a.no - b.no);
+        if (currentSort === 'date-asc') return (a.approvedDate || '').localeCompare(b.approvedDate || '') || (a.no - b.no);
+        if (currentSort === 'no-asc') return a.no - b.no;
+        if (currentSort === 'company-asc') return (a.company || '').localeCompare(b.company || '', 'ko-KR');
+        if (currentSort === 'title-asc') return (a.title || '').localeCompare(b.title || '', 'ko-KR');
+        return 0;
+      });
+    }
+
+    function renderCases() {
+      const countEl = document.getElementById('filteredCount');
+      const tableBody = document.getElementById('tableBody');
+      const cardsGrid = document.getElementById('cardsView');
+      const emptyState = document.getElementById('emptyState');
+      const tableView = document.getElementById('tableView');
+
+      countEl.textContent = filteredCases.length;
+
+      if (filteredCases.length === 0) {
+        tableBody.innerHTML = '';
+        cardsGrid.innerHTML = '';
+        emptyState.style.display = 'block';
+        tableView.style.display = 'none';
+        cardsGrid.style.display = 'none';
+        return;
+      }
+
+      emptyState.style.display = 'none';
+
+      if (currentView === 'table') {
+        tableView.style.display = 'block';
+        cardsGrid.style.display = 'none';
+        renderTable();
+      } else {
+        tableView.style.display = 'none';
+        cardsGrid.style.display = 'grid';
+        renderCards();
+      }
+    }
+
+    function getStatusBadgeHtml(item, isCompact = false) {
+      if (item.status === '승인취소' || item.isRevoked) {
+        const detail = item.statusDetail || '승인 무효화/취소';
+        return `<span class="badge badge-revoked" title="${escapeHtml(detail)}">승인취소</span>`;
+      }
+      const isEnded = item.status === '종료';
+      const detail = item.statusDetail || (isEnded ? '실증종료' : '실증 진행중');
+      if (isEnded) {
+        const isLaw = detail.includes('법령정비');
+        const cls = isLaw ? 'badge-ended-law' : 'badge-ended';
+        const subText = isLaw ? '법령정비 완료' : (detail.includes('단기') ? '단기실증 완료' : '특례기간 만료');
+        return isCompact
+          ? `<span class="badge ${cls}" title="${escapeHtml(detail)}">실증종료</span>`
+          : `<span class="badge ${cls}" title="${escapeHtml(detail)}">실증종료</span><div style="font-size:0.68rem; color:#64748b; margin-top:2px; font-weight:600;">${escapeHtml(subText)}</div>`;
+      } else {
+        const isExt = detail.includes('연장') || item.isExtended;
+        const cls = isExt ? 'badge-extended' : 'badge-active';
+        const label = isExt ? '진행중(연장)' : '실증 진행중';
+        return `<span class="badge ${cls}" title="${escapeHtml(detail)}">${label}</span>`;
+      }
+    }
+
+    function renderTable() {
+      const tbody = document.getElementById('tableBody');
+      tbody.innerHTML = filteredCases.map(item => {
+        const isEnded = item.status === '종료' || item.status === '승인취소' || item.isRevoked;
+        const badgeClass = (item.type || '').includes('임시') ? 'badge-temp' : 'badge-spec';
+        const certHtml = item.certNo ? `<div style="margin-top: 3px;"><span class="badge badge-cert">${escapeHtml(item.certNo)}</span></div>` : '';
+        const motirBadge = (item.dataSource === '산업통상부 공고')
+          ? `<span class="badge badge-motir" style="margin-left: 6px;">산업부 공고</span>`
+          : '';
+        return `
+          <tr class="${isEnded ? 'row-ended' : ''}" onclick="openModal(${item.no})">
+            <td class="td-no">${item.no}</td>
+            <td>
+              <span class="badge ${badgeClass}">${escapeHtml(item.type || '특례')}</span>
+              ${certHtml}
+            </td>
+            <td>${getStatusBadgeHtml(item, false)}</td>
+            <td class="td-date">${escapeHtml(item.approvedDate || '-')}</td>
+            <td class="td-company">${escapeHtml(item.company || '-')}</td>
+            <td class="td-title">${escapeHtml(item.title || '-')}${motirBadge}</td>
+            <td class="td-reg">${escapeHtml(item.regulation || '-')}</td>
+            <td style="text-align: center;">
+              <button type="button" class="btn" style="padding: 0.25rem 0.55rem; font-size: 0.74rem; color: var(--kgs-blue); border-color: #bfdbfe;">상세</button>
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function renderCards() {
+      const grid = document.getElementById('cardsView');
+      grid.innerHTML = filteredCases.map(item => {
+        const isEnded = item.status === '종료' || item.status === '승인취소' || item.isRevoked;
+        const badgeClass = (item.type || '').includes('임시') ? 'badge-temp' : 'badge-spec';
+        const certBadge = item.certNo ? `<span class="badge badge-cert">${escapeHtml(item.certNo)}</span>` : '';
+        const motirBadge = (item.dataSource === '산업통상부 공고') ? `<span class="badge badge-motir">산업부 공고</span>` : '';
+        return `
+          <div class="case-card ${isEnded ? 'card-ended' : ''}" onclick="openModal(${item.no})">
+            <div>
+              <div class="card-top">
+                <div style="display: flex; gap: 0.35rem; align-items: center; flex-wrap: wrap;">
+                  <span class="badge ${badgeClass}">${escapeHtml(item.type || '특례')}</span>
+                  ${getStatusBadgeHtml(item, true)}
+                  ${certBadge}
+                  ${motirBadge}
+                </div>
+                <span class="card-date">${escapeHtml(item.approvedDate || '-')}</span>
+              </div>
+              <div class="card-company">${escapeHtml(item.company || '-')}</div>
+              <h3 class="card-title">${escapeHtml(item.title || '-')}</h3>
+              <div class="card-summary">${escapeHtml(item.summary || item.title || '')}</div>
+              <div class="card-reg"><b>관련 규제:</b> ${escapeHtml(item.regulation || '-')}</div>
+            </div>
+            <div class="card-footer">
+              <span class="card-no">연번 #${item.no}</span>
+              <button type="button" class="card-btn">상세조건 열람 →</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // =========================================================================
+    // 실시간 날씨 위젯 (Open-Meteo API - 무인증/무키/HTTPS/CORS 지원)
+    // =========================================================================
+    const WEATHER_CITIES = {
+      seoul: { name: '서울', lat: 37.5665, lon: 126.9780 },
+      eumseong: { name: '충북 음성', lat: 36.9403, lon: 127.6905 },
+      sejong: { name: '세종', lat: 36.4801, lon: 127.2890 },
+      daejeon: { name: '대전', lat: 36.3504, lon: 127.3845 },
+      incheon: { name: '인천', lat: 37.4563, lon: 126.7052 },
+      ulsan: { name: '울산', lat: 35.5384, lon: 129.3114 },
+      busan: { name: '부산', lat: 35.1796, lon: 129.0756 },
+      daegu: { name: '대구', lat: 35.8714, lon: 128.6014 },
+      gwangju: { name: '광주', lat: 35.1595, lon: 126.8526 },
+      jeju: { name: '제주', lat: 33.4996, lon: 126.5312 }
+    };
+
+    let currentWeatherKey = 'seoul';
+    let customWeatherCoords = null;
+
+    function getWmoWeatherInfo(code) {
+      const c = Number(code);
+      if (c === 0) return { label: '맑음', kind: 'sun' };
+      if (c === 1 || c === 2) return { label: '구름 조금', kind: 'partly' };
+      if (c === 3) return { label: '흐림', kind: 'cloud' };
+      if (c === 45 || c === 48) return { label: '안개', kind: 'fog' };
+      if ((c >= 51 && c <= 67) || (c >= 80 && c <= 82)) return { label: '비', kind: 'rain' };
+      if ((c >= 71 && c <= 77) || (c >= 85 && c <= 86)) return { label: '눈', kind: 'snow' };
+      if (c >= 95) return { label: '뇌우', kind: 'storm' };
+      return { label: '구름', kind: 'partly' };
+    }
+
+    function getWeatherSvg(kind, size = 22) {
+      if (kind === 'sun') {
+        return `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="5" fill="#f59e0b"/><g stroke="#f59e0b" stroke-width="2" stroke-linecap="round"><line x1="12" y1="2" x2="12" y2="4.2"/><line x1="12" y1="19.8" x2="12" y2="22"/><line x1="4.22" y1="4.22" x2="5.78" y2="5.78"/><line x1="18.22" y1="18.22" x2="19.78" y2="19.78"/><line x1="2" y1="12" x2="4.2" y2="12"/><line x1="19.8" y1="12" x2="22" y2="12"/><line x1="4.22" y1="19.78" x2="5.78" y2="18.22"/><line x1="18.22" y1="5.78" x2="19.78" y2="4.22"/></g></svg>`;
+      }
+      if (kind === 'partly') {
+        return `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none"><circle cx="9.5" cy="9" r="3.8" fill="#f59e0b"/><path d="M8.5 18.5h8.2a3.3 3.3 0 0 0 .5-6.56A4.7 4.7 0 0 0 8.2 10.6a3.5 3.5 0 0 0 .3 7.9Z" fill="#94a3b8" stroke="#64748b" stroke-width="1"/></svg>`;
+      }
+      if (kind === 'cloud' || kind === 'fog') {
+        return `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none"><path d="M6.8 18h10.4a3.6 3.6 0 0 0 .6-7.15A5.2 5.2 0 0 0 7.7 9.4 3.8 3.8 0 0 0 6.8 18Z" fill="#94a3b8" stroke="#64748b" stroke-width="1.2"/></svg>`;
+      }
+      if (kind === 'rain' || kind === 'storm') {
+        return `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none"><path d="M6.5 14.5h11a3.2 3.2 0 0 0 .5-6.35A4.8 4.8 0 0 0 8.4 7a3.4 3.4 0 0 0-1.9 7.5Z" fill="#64748b"/><line x1="8.5" y1="17" x2="7.5" y2="20.5" stroke="#2563eb" stroke-width="2" stroke-linecap="round"/><line x1="12.5" y1="17" x2="11.5" y2="20.5" stroke="#2563eb" stroke-width="2" stroke-linecap="round"/><line x1="16.5" y1="17" x2="15.5" y2="20.5" stroke="#2563eb" stroke-width="2" stroke-linecap="round"/></svg>`;
+      }
+      if (kind === 'snow') {
+        return `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none"><path d="M6.5 14.5h11a3.2 3.2 0 0 0 .5-6.35A4.8 4.8 0 0 0 8.4 7a3.4 3.4 0 0 0-1.9 7.5Z" fill="#94a3b8"/><circle cx="9" cy="18.5" r="1.3" fill="#38bdf8"/><circle cx="13" cy="19.5" r="1.3" fill="#38bdf8"/><circle cx="16.5" cy="18" r="1.3" fill="#38bdf8"/></svg>`;
+      }
+      return getWeatherSvg('partly', size);
+    }
+
+    function initWeatherWidget() {
+      const savedCity = localStorage.getItem('H2_WEATHER_CITY');
+      if (savedCity && WEATHER_CITIES[savedCity]) {
+        currentWeatherKey = savedCity;
+      }
+      const sel = document.getElementById('weatherCitySelect');
+      if (sel) sel.value = currentWeatherKey;
+
+      // 초기 기본 아이콘 즉시 표시
+      setWeatherIcons('partly');
+      refreshWeather(false);
+    }
+
+    function setWeatherIcons(kind) {
+      const svgSmall = getWeatherSvg(kind, 22);
+      const svgBig = getWeatherSvg(kind, 34);
+      const hIcon = document.getElementById('weatherIconHome');
+      const rIcon = document.getElementById('weatherIconResults');
+      const pIcon = document.getElementById('weatherPopIcon');
+      if (hIcon) hIcon.innerHTML = svgSmall;
+      if (rIcon) rIcon.innerHTML = svgSmall;
+      if (pIcon) pIcon.innerHTML = svgBig;
+    }
+
+    async function refreshWeather(force = false) {
+      const loc = customWeatherCoords || WEATHER_CITIES[currentWeatherKey] || WEATHER_CITIES.seoul;
+      const cacheKey = `H2_WEATHER_CACHE_${loc.lat.toFixed(2)}_${loc.lon.toFixed(2)}`;
+
+      if (!force) {
+        try {
+          const cached = JSON.parse(localStorage.getItem(cacheKey) || 'null');
+          if (cached && cached.savedAt && (Date.now() - cached.savedAt < 15 * 60 * 1000)) {
+            renderWeatherData(cached.data, loc.name, cached.savedAt);
+            return;
+          }
+        } catch (e) {}
+      }
+
+      try {
+        const url =
+          `https://api.open-meteo.com/v1/forecast?latitude=${loc.lat}&longitude=${loc.lon}` +
+          `&current=temperature_2m,relative_humidity_2m,apparent_temperature,weather_code,wind_speed_10m` +
+          `&daily=weather_code,temperature_2m_max,temperature_2m_min&timezone=Asia%2FSeoul&forecast_days=3`;
+        const controller = new AbortController();
+        const timer = setTimeout(() => controller.abort(), 8000);
+        const res = await fetch(url, { signal: controller.signal });
+        clearTimeout(timer);
+        if (!res.ok) throw new Error('Weather API error');
+        const data = await res.json();
+        const savedAt = Date.now();
+        try {
+          localStorage.setItem(cacheKey, JSON.stringify({ savedAt, data }));
+        } catch (e) {}
+        renderWeatherData(data, loc.name, savedAt);
+      } catch (err) {
+        setWeatherIcons('partly');
+        const setTxt = (id, txt) => { const el = document.getElementById(id); if (el) el.textContent = txt; };
+        setTxt('weatherTempHome', '날씨');
+        setTxt('weatherTempResults', '날씨');
+        setTxt('weatherCityHome', loc.name);
+        setTxt('weatherPopTemp', '-');
+        setTxt('weatherPopDesc', '오프라인 또는 날씨 연결 지연');
+        const listEl = document.getElementById('weatherForecastList');
+        if (listEl) {
+          listEl.innerHTML = `<div style="text-align:center; font-size:0.78rem; color:var(--text-muted); padding:0.4rem 0;">네트워크 연결 시 실시간 날씨가 표시됩니다.</div>`;
+        }
+      }
+    }
+
+    function renderWeatherData(data, cityName, savedAtMs) {
+      const cur = data.current || {};
+      const temp = typeof cur.temperature_2m === 'number' ? Math.round(cur.temperature_2m) : null;
+      const feels = typeof cur.apparent_temperature === 'number' ? Math.round(cur.apparent_temperature) : null;
+      const humidity = typeof cur.relative_humidity_2m === 'number' ? Math.round(cur.relative_humidity_2m) : null;
+      const wind = typeof cur.wind_speed_10m === 'number' ? cur.wind_speed_10m.toFixed(1) : null;
+      const info = getWmoWeatherInfo(cur.weather_code);
+
+      setWeatherIcons(info.kind);
+
+      const setTxt = (id, txt) => { const el = document.getElementById(id); if (el) el.textContent = txt; };
+      setTxt('weatherTempHome', temp !== null ? `${temp}°` : '--°');
+      setTxt('weatherTempResults', temp !== null ? `${temp}°` : '--°');
+      setTxt('weatherCityHome', cityName);
+      setTxt('weatherPopTemp', temp !== null ? `${temp}°C` : '--°C');
+      setTxt('weatherPopDesc', `${cityName} · ${info.label}`);
+      setTxt('weatherPopFeels', feels !== null ? `${feels}°C` : '-');
+      setTxt('weatherPopHumidity', humidity !== null ? `${humidity}%` : '-');
+      setTxt('weatherPopWind', wind !== null ? `${wind} km/h` : '-');
+
+      const d = new Date(savedAtMs || Date.now());
+      const hh = String(d.getHours()).padStart(2, '0');
+      const mm = String(d.getMinutes()).padStart(2, '0');
+      setTxt('weatherUpdatedAt', `기준 ${hh}:${mm}`);
+
+      const daily = data.daily || {};
+      const dates = daily.time || [];
+      const dayLabels = ['오늘', '내일', '모레'];
+      const listEl = document.getElementById('weatherForecastList');
+      if (listEl && dates.length > 0) {
+        listEl.innerHTML = dates.slice(0, 3).map((dt, idx) => {
+          const wInfo = getWmoWeatherInfo(daily.weather_code ? daily.weather_code[idx] : 0);
+          const minT = daily.temperature_2m_min ? Math.round(daily.temperature_2m_min[idx]) : '-';
+          const maxT = daily.temperature_2m_max ? Math.round(daily.temperature_2m_max[idx]) : '-';
+          return `
+            <div class="weather-forecast-row">
+              <span style="font-weight:700; min-width:52px; color:var(--text);">${dayLabels[idx] || dt.slice(5)}</span>
+              <span style="display:inline-flex; align-items:center; gap:0.35rem;">
+                ${getWeatherSvg(wInfo.kind, 18)}
+                <span>${wInfo.label}</span>
+              </span>
+              <span style="font-variant-numeric:tabular-nums; font-weight:700; color:var(--kgs-navy);">
+                <span style="color:#2563eb;">${minT}°</span> / <span style="color:#dc2626;">${maxT}°</span>
+              </span>
+            </div>
+          `;
+        }).join('');
+      }
+    }
+
+    function toggleWeatherPopover(e) {
+      if (e) e.stopPropagation();
+      const pop = document.getElementById('weatherPopover');
+      const btnHome = document.getElementById('weatherBtnHome');
+      const btnRes = document.getElementById('weatherBtnResults');
+      if (!pop) return;
+      const willOpen = !pop.classList.contains('open');
+      pop.classList.toggle('open', willOpen);
+      if (btnHome) btnHome.classList.toggle('active', willOpen);
+      if (btnRes) btnRes.classList.toggle('active', willOpen);
+    }
+
+    function closeWeatherPopover() {
+      const pop = document.getElementById('weatherPopover');
+      if (pop) pop.classList.remove('open');
+      const btnHome = document.getElementById('weatherBtnHome');
+      const btnRes = document.getElementById('weatherBtnResults');
+      if (btnHome) btnHome.classList.remove('active');
+      if (btnRes) btnRes.classList.remove('active');
+    }
+
+    function changeWeatherCity(cityKey) {
+      customWeatherCoords = null;
+      currentWeatherKey = cityKey;
+      try { localStorage.setItem('H2_WEATHER_CITY', cityKey); } catch (e) {}
+      refreshWeather(true);
+    }
+
+    function useCurrentGeoLocation() {
+      if (!navigator.geolocation) {
+        showToast('이 브라우저에서는 위치 조회를 지원하지 않습니다.');
+        return;
+      }
+      showToast('현재 위치의 날씨를 확인하고 있습니다...');
+      navigator.geolocation.getCurrentPosition(
+        pos => {
+          customWeatherCoords = {
+            name: '현재 위치',
+            lat: pos.coords.latitude,
+            lon: pos.coords.longitude
+          };
+          refreshWeather(true);
+        },
+        () => {
+          showToast('위치 권한이 허용되지 않아 선택된 지역 날씨를 표시합니다.');
+        },
+        { timeout: 6000 }
+      );
+    }
+
+    // 바깥 영역 클릭 시 팝오버/추천창 닫기
+    document.addEventListener('click', e => {
+      const pop = document.getElementById('weatherPopover');
+      if (pop && pop.classList.contains('open')) {
+        if (!pop.contains(e.target) && !e.target.closest('.weather-icon-btn')) {
+          closeWeatherPopover();
+        }
+      }
+      const suggest = document.getElementById('heroSuggestBox');
+      if (suggest && suggest.classList.contains('open')) {
+        if (!e.target.closest('.portal-search-wrap')) {
+          closeHeroSuggestions();
+        }
+      }
+    });
+
+    // =========================================================================
+    // 과제 상세 모달 및 공용 모달 제어
+    // =========================================================================
+    function openModal(no) {
+      const item = allCases.find(c => c.no === no);
+      if (!item) return;
+
+      activeModalCase = item;
+      document.getElementById('modalNo').textContent = `No. ${item.no}`;
+
+      const badge = document.getElementById('modalTypeBadge');
+      badge.textContent = item.type || '실증특례';
+      badge.className = 'badge ' + ((item.type || '').includes('임시') ? 'badge-temp' : 'badge-spec');
+
+      const statusBadge = document.getElementById('modalStatusBadge');
+      const isRevoked = item.status === '승인취소' || item.isRevoked;
+      const isEnded = item.status === '종료';
+      if (isRevoked) {
+        statusBadge.textContent = item.statusDetail || '승인취소';
+        statusBadge.className = 'badge badge-revoked';
+      } else if (isEnded) {
+        statusBadge.textContent = item.statusDetail || '실증종료';
+        statusBadge.className = 'badge ' + ((item.statusDetail || '').includes('법령') ? 'badge-ended-law' : 'badge-ended');
+      } else {
+        const isExt = (item.statusDetail || '').includes('연장') || item.isExtended;
+        statusBadge.textContent = isExt ? (item.statusDetail || '실증 진행중 (특례연장)') : (item.statusDetail || '실증 진행중');
+        statusBadge.className = 'badge ' + (isExt ? 'badge-extended' : 'badge-active');
+      }
+
+      const certBadge = document.getElementById('modalCertBadge');
+      if (item.certNo) {
+        certBadge.textContent = `확인서 ${item.certNo}`;
+        certBadge.style.display = 'inline-block';
+      } else {
+        certBadge.style.display = 'none';
+      }
+
+      const noticeBadge = document.getElementById('modalNoticeBadge');
+      if (item.noticeNo) {
+        noticeBadge.textContent = `산업통상부 공고 제${item.noticeNo}호`;
+        noticeBadge.style.display = 'inline-block';
+      } else {
+        noticeBadge.style.display = 'none';
+      }
+
+      document.getElementById('modalDate').textContent = `승인일: ${item.approvedDate || '-'}`;
+      document.getElementById('modalTitle').textContent = item.title || '-';
+      document.getElementById('modalCompany').textContent = item.company || '-';
+      document.getElementById('modalApprovedDate').textContent = item.approvedDate || '-';
+      document.getElementById('modalStatusText').textContent = item.statusDetail || (isEnded ? '실증종료' : '실증 진행중');
+      document.getElementById('modalStatusText').style.color = (isEnded || isRevoked) ? '#c5221f' : '#0d7a5f';
+      document.getElementById('modalValidityPeriod').textContent = item.validityPeriod || item.period || '-';
+
+      const certParts = [];
+      if (item.certNo) certParts.push(item.certNo);
+      if (item.extCertNo) certParts.push(`연장 ${item.extCertNo}`);
+      if (item.noticeNo) certParts.push(`공고 제${item.noticeNo}호`);
+      document.getElementById('modalCertInfo').textContent = certParts.length > 0 ? certParts.join(' / ') : (item.type || '-');
+      document.getElementById('modalDataSource').textContent = item.dataSource || 'KIAT 규제샌드박스 포털';
+
+      const areaSection = document.getElementById('modalAreaSection');
+      if (item.area) {
+        document.getElementById('modalArea').textContent = item.area;
+        areaSection.style.display = 'block';
+      } else {
+        areaSection.style.display = 'none';
+      }
+
+      document.getElementById('modalSummary').textContent = item.summary || item.title || '내용 없음';
+      document.getElementById('modalRegulation').textContent = item.regulation || '명시된 법령 규제 정보가 없습니다.';
+      document.getElementById('modalConditions').textContent = item.conditions || '등록된 안전 부가조건이 없습니다.';
+
+      const motirLink = document.getElementById('modalMotirLink');
+      if (item.motirUrl) {
+        motirLink.href = item.motirUrl;
+        motirLink.style.display = 'inline-flex';
+      } else {
+        motirLink.style.display = 'none';
+      }
+
+      document.getElementById('detailModal').style.display = 'flex';
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeModal() {
+      closeModalById('detailModal');
+    }
+
+    function closeModalById(id) {
+      const el = document.getElementById(id);
+      if (el) el.style.display = 'none';
+      document.body.style.overflow = 'auto';
+    }
+
+    function closeBackdrop(e, id) {
+      if (e.target.id === id) closeModalById(id);
+    }
+
+    window.addEventListener('keydown', e => {
+      if (e.key === 'Escape') {
+        closeModalById('detailModal');
+        closeModalById('syncStatusModal');
+        closeModalById('syncGuideModal');
+        closeWeatherPopover();
+        closeHeroSuggestions();
+      }
+    });
+
+    // =========================================================================
+    // 검색 / 필터 / 정렬 / 뷰 전환 핸들러
+    // =========================================================================
+    function handleSearch(val) {
+      currentSearch = val;
+      syncSearchInputs(val);
+      applyFilters();
+    }
+
+    function clearSearch() {
+      currentSearch = '';
+      syncSearchInputs('');
+      closeHeroSuggestions();
+      applyFilters();
+    }
+
+    function handleSort(val) {
+      currentSort = val;
+      sortCases();
+      renderCases();
+    }
+
+    function setViewMode(mode) {
+      currentView = mode;
+      document.getElementById('btnViewTable').classList.toggle('active', mode === 'table');
+      document.getElementById('btnViewCards').classList.toggle('active', mode === 'cards');
+      renderCases();
+    }
+
+    function filterByType(type, el) {
+      currentFilterType = type;
+      document.querySelectorAll('[data-filter="type"]').forEach(c => c.classList.remove('active'));
+      if (el) el.classList.add('active');
+      applyFilters();
+    }
+
+    function filterByStatus(status, el) {
+      currentFilterStatus = status;
+      document.querySelectorAll('[data-filter="status"]').forEach(c => c.classList.remove('active'));
+      if (el) el.classList.add('active');
+      applyFilters();
+    }
+
+    function filterByYear(year, el) {
+      currentFilterYear = year;
+      document.querySelectorAll('[data-filter="year"]').forEach(c => c.classList.remove('active'));
+      if (el) el.classList.add('active');
+      applyFilters();
+    }
+
+    function filterByTag(tag, el) {
+      currentFilterTag = tag;
+      document.querySelectorAll('[data-tag]').forEach(c => c.classList.remove('active'));
+      if (el) el.classList.add('active');
+      applyFilters();
+    }
+
+    // =========================================================================
+    // 복사 / CSV 내보내기 / 공유 / 수동 최신화
+    // =========================================================================
+    function copyTextCrossPlatform(text, successMsg) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast(successMsg)).catch(() => fallbackCopyText(text, successMsg));
+      } else {
+        fallbackCopyText(text, successMsg);
+      }
+    }
+
+    function fallbackCopyText(text, successMsg) {
+      try {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.left = '-9999px';
+        document.body.appendChild(ta);
+        ta.focus();
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+        showToast(successMsg);
+      } catch (e) {
+        prompt('아래 내용을 복사하여 사용하세요:', text);
+      }
+    }
+
+    function copyModalContent() {
+      if (!activeModalCase) return;
+      const c = activeModalCase;
+      const certLine = c.certNo ? `\n- 확인서번호: ${c.certNo}${c.noticeNo ? ` (산업통상부 공고 제${c.noticeNo}호)` : ''}` : '';
+      const statusLine = `\n- 실증상태: ${c.statusDetail || c.status || '실증 진행중'}${c.validityPeriod ? ` (${c.validityPeriod})` : ''}`;
+      const areaLine = c.area ? `\n- 실증구역: ${c.area}` : '';
+      const text = `[수소 규제특례 상세정보]\n- 연번: ${c.no}\n- 구분: ${c.type}${certLine}${statusLine}\n- 승인일자: ${c.approvedDate}\n- 기업명: ${c.company}\n- 과제명: ${c.title}${areaLine}\n- 데이터출처: ${c.dataSource || 'KIAT 규제샌드박스 포털'}\n\n[주요 실증내용]\n${c.summary}\n\n[관련 규제]\n${c.regulation}\n\n[부가조건]\n${c.conditions}`;
+      copyTextCrossPlatform(text, '과제 상세 내용이 클립보드에 복사되었습니다.');
+    }
+
+    function exportToCSV() {
+      if (!filteredCases || filteredCases.length === 0) {
+        alert('다운로드할 데이터가 없습니다.');
+        return;
+      }
+      const headers = ['연번', '특례구분', '실증상태', '상태상세', '유효기간/실증기간', '확인서번호', '산업부공고번호', '기업(기관)명', '과제명', '승인일자', '주요 실증내용', '관련 규제', '부가조건', '실증구역', '데이터출처'];
+      const rows = filteredCases.map(c => [
+        c.no,
+        cleanCSV(c.type),
+        cleanCSV(c.status || '진행중'),
+        cleanCSV(c.statusDetail || '실증 진행중'),
+        cleanCSV(c.validityPeriod || c.period || '-'),
+        cleanCSV(c.certNo || '-'),
+        cleanCSV(c.noticeNo ? `제${c.noticeNo}호` : '-'),
+        cleanCSV(c.company),
+        cleanCSV(c.title),
+        cleanCSV(c.approvedDate),
+        cleanCSV(c.summary),
+        cleanCSV(c.regulation),
+        cleanCSV(c.conditions),
+        cleanCSV(c.area || '-'),
+        cleanCSV(c.dataSource || 'KIAT 규제샌드박스 포털')
+      ]);
+
+      let csvContent = '\uFEFF' + headers.join(',') + '\n';
+      rows.forEach(r => { csvContent += r.map(f => `"${f}"`).join(',') + '\n'; });
+
+      const filename = `수소_규제특례_현황조회_${new Date().toISOString().slice(0, 10)}.csv`;
+      const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = filename;
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      setTimeout(() => URL.revokeObjectURL(url), 2000);
+    }
+
+    function shareDashboard() {
+      if (window.location.protocol.startsWith('http')) {
+        const shareUrl = window.location.href;
+        if (navigator.share) {
+          navigator.share({
+            title: '수소(H₂) 규제특례 검색 포털',
+            text: '한국가스안전공사 수소 규제특례 통합 검색 포털',
+            url: shareUrl
+          }).catch(() => copyTextCrossPlatform(shareUrl, '웹사이트 접속 주소가 클립보드에 복사되었습니다.'));
+        } else {
+          copyTextCrossPlatform(shareUrl, '웹사이트 접속 주소가 클립보드에 복사되었습니다.');
+        }
+      } else {
+        showToast('단일 HTML 파일(수소_규제특례_대시보드_공유용.html)을 전달하여 공유할 수 있습니다.');
+      }
+    }
+
+    function showToast(msg) {
+      let toast = document.getElementById('toast');
+      if (!toast) {
+        toast = document.createElement('div');
+        toast.id = 'toast';
+        toast.className = 'toast';
+        document.body.appendChild(toast);
+      }
+      toast.textContent = msg;
+      toast.classList.add('show');
+      clearTimeout(window._toastTimeout);
+      window._toastTimeout = setTimeout(() => toast.classList.remove('show'), 4200);
+    }
+
+    function cleanCSV(val) {
+      if (!val) return '';
+      return String(val).replace(/"/g, '""').replace(/\r\n/g, ' ').replace(/\n/g, ' ');
+    }
+
+    function escapeHtml(str) {
+      if (!str) return '';
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    // 수동 최신화 (로컬 서버 실행 중일 때는 /api/sync 호출, 정적 웹저장소/단독 파일일 때는 안내 모달 표시)
+    let isSyncing = false;
+
+    async function handleManualSync() {
+      if (isSyncing) return;
+
+      if (!window.location.protocol.startsWith('http') || !isLocalApiAvailable) {
+        closeModalById('syncStatusModal');
+        const guide = document.getElementById('syncGuideModal');
+        if (guide) {
+          guide.style.display = 'flex';
+          document.body.style.overflow = 'hidden';
+        }
+        return;
+      }
+
+      let syncToken = sessionStorage.getItem('H2_SYNC_TOKEN') || '';
+      if (!syncToken) {
+        const inputToken = prompt(
+          '[접근통제 인증] 로컬 서버 수동 동기화는 인가된 관리자만 실행할 수 있습니다.\n서버 콘솔에 표시된 동기화 인증 토큰(SYNC_API_TOKEN)을 입력하세요:'
+        );
+        if (!inputToken || !inputToken.trim()) {
+          showToast('인증 토큰이 입력되지 않아 동기화 요청을 취소했습니다.');
+          return;
+        }
+        syncToken = inputToken.trim();
+        sessionStorage.setItem('H2_SYNC_TOKEN', syncToken);
+      }
+
+      const btnSync = document.getElementById('btnSync');
+      const syncIcon = document.getElementById('syncIcon');
+      const syncText = document.getElementById('syncText');
+      const setSyncState = (syncing, text) => {
+        isSyncing = syncing;
+        if (!btnSync) return;
+        btnSync.classList.toggle('syncing', syncing);
+        if (syncIcon) syncIcon.classList.toggle('spin', syncing);
+        if (syncText) syncText.textContent = syncing ? (text || '동기화 중...') : '즉시 최신화 실행';
+      };
+
+      setSyncState(true, '데이터 동기화 중...');
+      try {
+        const controller = new AbortController();
+        const timeoutId = setTimeout(() => controller.abort(), 45000);
+        const response = await fetch(`${window.location.origin}/api/sync`, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Authorization': `Bearer ${syncToken}`,
+            'X-Sync-Token': syncToken
+          },
+          body: JSON.stringify({ full: false }),
+          signal: controller.signal
+        });
+        clearTimeout(timeoutId);
+
+        if (response.status === 401 || response.status === 403) {
+          sessionStorage.removeItem('H2_SYNC_TOKEN');
+          const errData = await response.json().catch(() => ({}));
+          setSyncState(false);
+          showToast(`인증 거부 (${response.status}): ${errData.message || '인증 토큰이 유효하지 않습니다.'}`);
+          return;
+        }
+        if (!response.ok) throw new Error(`서버 응답 오류 (${response.status})`);
+
+        const result = await response.json();
+        await loadDashboardData();
+        setSyncState(false);
+
+        const d = result.data || {};
+        const syncTimeStr = formatSyncTimeKst(d.updatedAt || new Date().toISOString());
+        showToast(`정상 동기화 완료 (${syncTimeStr}) — 전체 ${d.totalCount || allCases.length}건`);
+      } catch (err) {
+        setSyncState(false);
+        closeModalById('syncStatusModal');
+        const guide = document.getElementById('syncGuideModal');
+        if (guide) {
+          guide.style.display = 'flex';
+          document.body.style.overflow = 'hidden';
+        }
+      }
+    }
+  </script>
+</body>
+</html>

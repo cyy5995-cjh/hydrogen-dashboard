@@ -1,0 +1,86 @@
+{
+  "schemaVersion": "1.2.0",
+  "codeVersion": "v1.1.0+1b75b541",
+  "currentRunId": "RUN-20261218-103640-969ef3",
+  "lastRunStatus": "SUCCESS",
+  "lastSyncedAt": "2026-12-18T01:36:57.466Z",
+  "inputHash": "c7e7b74abb606728178790693e97be45784b91b7ae99e317790d9d85b3bb8f53",
+  "prevDbHash": "177bacf0c7adad932cf28398201778bb1eeecaa6df86c7299ce7bf37d17a73bc",
+  "dbHash": "177bacf0c7adad932cf28398201778bb1eeecaa6df86c7299ce7bf37d17a73bc",
+  "counts": {
+    "prevTotalCount": 127,
+    "totalCount": 127,
+    "addedCount": 0,
+    "newApprovalCount": 0,
+    "historicalDiscoveryCount": 0,
+    "updatedCount": 0,
+    "statusChangedCount": 0,
+    "revokedCount": 0,
+    "excludedCount": 0,
+    "unchangedCount": 127,
+    "activeCount": 110,
+    "endedCount": 17,
+    "revokedTotalCount": 0
+  },
+  "sourceStatuses": {
+    "motirNotices": {
+      "sourceId": "MOTIR_NOTICE",
+      "name": "산업통상부 고시·공고 게시판 (HWP/HWPX)",
+      "url": "https://www.motir.go.kr/kor/article/ATCLc01b2801b",
+      "status": "SUCCESS",
+      "attemptedAt": "2026-12-18T01:36:40.075Z",
+      "lastSuccessAt": "2026-12-18T01:36:40.075Z",
+      "fetchedCount": 101,
+      "inputHash": "f8511f9e77c6ba50f365677fe05afcf56a6edddcc12a5b824bc088cdee2d9456",
+      "error": null
+    },
+    "kiatPortal": {
+      "sourceId": "KIAT_PORTAL",
+      "name": "한국산업기술진흥원(KIAT) 규제샌드박스 포털",
+      "url": "https://sandbox.kiat.or.kr/front/pstmng/selectCtlExeLibPage.do",
+      "status": "SUCCESS",
+      "attemptedAt": "2026-12-18T01:36:40.075Z",
+      "lastSuccessAt": "2026-12-18T01:36:40.075Z",
+      "fetchedCount": 352,
+      "inputHash": "e652c7e60bc04c20d1886894d72bbbc6af470303eb2fa96b055f99b94ee03469",
+      "error": null
+    },
+    "kiatEndLaw": {
+      "sourceId": "KIAT_END_LAW",
+      "name": "KIAT 규제법령정비(실증종료) 현황",
+      "url": "https://sandbox.kiat.or.kr/front/pstmng/selectCtlEndLawPage.do",
+      "status": "SUCCESS",
+      "attemptedAt": "2026-12-18T01:36:40.075Z",
+      "lastSuccessAt": "2026-12-18T01:36:40.075Z",
+      "fetchedCount": 40,
+      "inputHash": "af544f78556e42bcfaab2d970cc30da8868f3d59e2df67c7431f22f48eb13299",
+      "error": null
+    }
+  },
+  "schedule": {
+    "cronUtc": "0 0 * * 1",
+    "cronKst": "0 9 * * 1",
+    "timezone": "Asia/Seoul",
+    "label": "매주 월요일 오전 09:00 자동 업데이트",
+    "mode": "WEB_REPOSITORY_AUTO",
+    "nextScheduledAt": "2026-12-21T00:00:00.000Z",
+    "checkItems": [
+      "신규 규제특례 추가 여부 (KIAT 포털 · 산업통상부 공고문)",
+      "실증 진행 여부 및 상태 변동 (진행중 · 연장 · 법령정비 종료 · 기간만료 · 승인취소)"
+    ]
+  },
+  "lastUpdateSummary": {
+    "checkedAt": "2026-12-18T01:36:57.466Z",
+    "trigger": "WEEKLY_SYNC_CLI",
+    "runStatus": "SUCCESS",
+    "addedCount": 0,
+    "newApprovalCount": 0,
+    "statusChangedCount": 0,
+    "updatedCount": 0,
+    "revokedCount": 0,
+    "addedItems": [],
+    "statusChangedItems": []
+  },
+  "lastChangedSummary": null,
+  "completenessNotice": "본 데이터베이스는 산업통상부 고시·공고 게시판(HWP/HWPX 첨부문서) 및 KIAT 규제샌드박스 포털의 공개 데이터를 교차 확인한 결과입니다. 비공개 심의 안건, 첨부문서 미게시·스캔 이미지 공고, 또는 수소·연료전지·수전해 키워드가 본문에 명시되지 않은 과제는 누락될 수 있으며, 출처 서버 장애 시에는 마지막 성공 시각의 데이터가 유지됩니다."
+}

@@ -1,0 +1,15 @@
+{
+  "outputDirectory": "app",
+  "cleanUrls": true,
+  "headers": [
+    {
+      "source": "/(data\\.js|data\\.json|meta\\.json)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=0, must-revalidate"
+        }
+      ]
+    }
+  ]
+}
